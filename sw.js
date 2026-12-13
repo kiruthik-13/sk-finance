@@ -1,4 +1,4 @@
-const CACHE = 'sk-finance-v4';
+const CACHE = 'sk-finance-v5';
 const ASSETS = ['./index.html', './manifest.json', './favicon.ico', './favicon-64.png', './logo.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', event => {
