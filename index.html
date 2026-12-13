@@ -1160,6 +1160,7 @@
           <button id="pwaInstallBtn" class="hdr-more-item" onclick="installApp()">📲 Install App</button>
           <button class="hdr-more-item" onclick="closeHdrMore(); driveBackup(event)">☁️ Drive Backup</button>
           <button class="hdr-more-item" onclick="closeHdrMore(); driveExportDocs()">📤 Docs to Drive</button>
+          <button class="hdr-more-item" onclick="closeHdrMore(); googleDriveStatus()">🔗 Google Drive</button>
           <button class="hdr-more-item" onclick="closeHdrMore(); driveChangeFolder()">📁 Drive Folder</button>
           <a class="hdr-more-item" href="https://drive.google.com/drive/folders/1_9ytvuR4UO9jSwAlw0L-P9knjtO4Fznh" target="_blank" rel="noopener">🌐 Open in Drive</a>
           <label class="hdr-more-item">
@@ -1204,6 +1205,7 @@
       <button onclick="backupJSON()"><span>💾</span><span>Backup</span></button>
       <button onclick="driveBackup()"><span>☁️</span><span>Drive Backup</span></button>
       <button onclick="driveExportDocs()"><span>📤</span><span>Docs to Drive</span></button>
+      <button onclick="googleDriveStatus()"><span>🔗</span><span>Google Drive</span></button>
       <label style="margin:0;"><span>📂</span><span>Restore</span><input type="file" accept=".json" onchange="restoreJSON(event)" style="display:none;" /></label>
       <button onclick="exportExcel()"><span>📊</span><span>Excel</span></button>
       <button onclick="window.print()"><span>🖨️</span><span>A4 Print</span></button>
@@ -2899,6 +2901,296 @@ function driveSupported() {
   return driveNative() || typeof window.showDirectoryPicker === 'function';
 }
 
+/* ==================== GOOGLE DRIVE CLOUD SYNC ==================== */
+const GOOGLE_CLIENT_ID = '742494908589-norjfc27iitr2tgedfcprjh6nuqrkakb.apps.googleusercontent.com';
+const GOOGLE_SCOPE = 'https://www.googleapis.com/auth/drive';
+const GOOGLE_FOLDER_ID = '1_9ytvuR4UO9jSwAlw0L-P9knjtO4Fznh';
+const GOOGLE_FOLDER_NAME = 'SK Finance';
+const GOOGLE_TOKEN_KEY = 'skDriveToken';
+const GOOGLE_TOKEN_EXP = 'skDriveTokenExp';
+let googleToken = '';
+let googleTokenExpiry = 0;
+let googleFolderCache = '';
+
+function googleDriveAvailable() {
+  return !driveNative() && /^https?:$/.test(location.protocol) && navigator.onLine !== false;
+}
+
+function googleTokenValid() {
+  if (googleToken && Date.now() < googleTokenExpiry) return true;
+  try {
+    const token = sessionStorage.getItem(GOOGLE_TOKEN_KEY);
+    const expiry = Number(sessionStorage.getItem(GOOGLE_TOKEN_EXP) || 0);
+    if (token && Date.now() < expiry) {
+      googleToken = token;
+      googleTokenExpiry = expiry;
+      return true;
+    }
+  } catch { }
+  return false;
+}
+
+function googleClearToken() {
+  googleToken = '';
+  googleTokenExpiry = 0;
+  try {
+    sessionStorage.removeItem(GOOGLE_TOKEN_KEY);
+    sessionStorage.removeItem(GOOGLE_TOKEN_EXP);
+  } catch { }
+}
+
+function googleLoadScript() {
+  if (window.google && google.accounts && google.accounts.oauth2) return Promise.resolve(true);
+  return new Promise(resolve => {
+    const existing = document.getElementById('gsiClient');
+    if (existing) {
+      existing.addEventListener('load', () => resolve(!!(window.google && google.accounts)));
+      existing.addEventListener('error', () => resolve(false));
+      return;
+    }
+    const script = document.createElement('script');
+    script.id = 'gsiClient';
+    script.src = 'https://accounts.google.com/gsi/client';
+    script.async = true;
+    script.defer = true;
+    script.onload = () => resolve(!!(window.google && google.accounts));
+    script.onerror = () => resolve(false);
+    document.head.appendChild(script);
+  });
+}
+
+function googleConnect() {
+  return googleLoadScript().then(loaded => {
+    if (!loaded) return false;
+    return new Promise(resolve => {
+      let settled = false;
+      const done = value => { if (!settled) { settled = true; resolve(value); } };
+      try {
+        const client = google.accounts.oauth2.initTokenClient({
+          client_id: GOOGLE_CLIENT_ID,
+          scope: GOOGLE_SCOPE,
+          callback: resp => {
+            if (resp && resp.access_token) {
+              googleToken = resp.access_token;
+              googleTokenExpiry = Date.now() + (Number(resp.expires_in || 3600) - 90) * 1000;
+              try {
+                sessionStorage.setItem(GOOGLE_TOKEN_KEY, googleToken);
+                sessionStorage.setItem(GOOGLE_TOKEN_EXP, String(googleTokenExpiry));
+              } catch { }
+              done(true);
+            } else {
+              done(false);
+            }
+          },
+          error_callback: () => done(false)
+        });
+        client.requestAccessToken({ prompt: googleTokenValid() ? '' : 'consent' });
+      } catch {
+        done(false);
+      }
+    });
+  });
+}
+
+async function googleDriveStatus() {
+  if (driveNative()) {
+    driveToast('Windows app: ⋯ மெனுவில் Drive Folder தேர்வு செய்யவும் (Google login தேவையில்லை)', 8000);
+    return;
+  }
+  if (googleTokenValid()) {
+    driveToast('✅ Google Drive இணைக்கப்பட்டுள்ளது');
+    return;
+  }
+  const ok = await googleConnect();
+  driveToast(ok ? '✅ Google Drive இணைக்கப்பட்டது' : 'Google Drive இணைப்பு ரத்து / தோல்வி', 7000);
+}
+
+function googleEscape(value) {
+  return String(value == null ? '' : value).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+
+async function googleApi(path, init) {
+  const options = Object.assign({}, init || {});
+  options.headers = Object.assign({ Authorization: 'Bearer ' + googleToken }, options.headers || {});
+  const res = await fetch('https://www.googleapis.com' + path, options);
+  if (res.status === 401) {
+    googleClearToken();
+    throw new Error('Google login expired — மீண்டும் Drive Backup அழுத்தவும்');
+  }
+  if (!res.ok) {
+    let detail = '';
+    try { detail = (await res.json()).error.message || ''; } catch { }
+    throw new Error('Drive API ' + res.status + (detail ? ': ' + detail : ''));
+  }
+  if (res.status === 204) return {};
+  return res.json();
+}
+
+async function googleFindFolder(name, parentId) {
+  const query = [`name='${googleEscape(name)}'`, "mimeType='application/vnd.google-apps.folder'", 'trashed=false'];
+  if (parentId) query.push(`'${googleEscape(parentId)}' in parents`);
+  const found = await googleApi('/drive/v3/files?q=' + encodeURIComponent(query.join(' and ')) + '&fields=files(id,name)&pageSize=5&spaces=drive');
+  return found.files && found.files.length ? found.files[0].id : '';
+}
+
+async function googleCreateFolder(name, parentId) {
+  const meta = { name: name, mimeType: 'application/vnd.google-apps.folder' };
+  if (parentId) meta.parents = [parentId];
+  const created = await googleApi('/drive/v3/files?fields=id', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(meta)
+  });
+  return created.id;
+}
+
+async function googleEnsureFolder(name, parentId) {
+  const existing = await googleFindFolder(name, parentId);
+  if (existing) return existing;
+  return googleCreateFolder(name, parentId);
+}
+
+async function googleEnsureRoot() {
+  if (googleFolderCache) return googleFolderCache;
+  if (GOOGLE_FOLDER_ID) {
+    try {
+      const meta = await googleApi('/drive/v3/files/' + encodeURIComponent(GOOGLE_FOLDER_ID) + '?fields=id,name,mimeType');
+      if (meta && meta.id) {
+        googleFolderCache = meta.id;
+        return meta.id;
+      }
+    } catch {
+      /* folder missing or no permission: fall back to a new SK Finance folder */
+    }
+  }
+  googleFolderCache = await googleEnsureFolder(GOOGLE_FOLDER_NAME, '');
+  return googleFolderCache;
+}
+
+async function googleUpload(name, data, mime, parentId) {
+  const body = typeof data === 'string' ? new Blob([data], { type: mime }) : data;
+  const query = [`name='${googleEscape(name)}'`, 'trashed=false', `'${googleEscape(parentId)}' in parents`];
+  const found = await googleApi('/drive/v3/files?q=' + encodeURIComponent(query.join(' and ')) + '&fields=files(id,name)&pageSize=5&spaces=drive');
+
+  if (found.files && found.files.length) {
+    const id = found.files[0].id;
+    const res = await fetch('https://www.googleapis.com/upload/drive/v3/files/' + encodeURIComponent(id) + '?uploadType=media&fields=id,name', {
+      method: 'PATCH',
+      headers: { Authorization: 'Bearer ' + googleToken, 'Content-Type': mime },
+      body: body
+    });
+    if (res.status === 401) {
+      googleClearToken();
+      throw new Error('Google login expired — மீண்டும் Drive Backup அழுத்தவும்');
+    }
+    if (!res.ok) throw new Error('Drive update ' + res.status);
+    return id;
+  }
+
+  const boundary = 'skfin' + Date.now().toString(36) + Math.random().toString(36).slice(2);
+  const meta = JSON.stringify({ name: name, mimeType: mime, parents: [parentId] });
+  const payload = new Blob([
+    '--' + boundary + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + meta + '\r\n',
+    '--' + boundary + '\r\nContent-Type: ' + mime + '\r\n\r\n',
+    body,
+    '\r\n--' + boundary + '--'
+  ]);
+  const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + googleToken, 'Content-Type': 'multipart/related; boundary=' + boundary },
+    body: payload
+  });
+  if (res.status === 401) {
+    googleClearToken();
+    throw new Error('Google login expired — மீண்டும் Drive Backup அழுத்தவும்');
+  }
+  if (!res.ok) throw new Error('Drive upload ' + res.status);
+  const created = await res.json();
+  return created.id;
+}
+
+async function googleDriveBackup() {
+  try {
+    if (!googleTokenValid()) {
+      const ok = await googleConnect();
+      if (!ok) {
+        driveToast('Google Drive login ரத்து / தோல்வி. Client ID-க்கு இந்த site அனுமதிக்கப்பட்டதா பார்க்கவும்.', 9000);
+        return true;
+      }
+    }
+    const rootId = await googleEnsureRoot();
+    const name = `SK_FINANCE_Backup_${localDateStr()}.json`;
+    await googleUpload(name, JSON.stringify(db, null, 2), 'application/json', rootId);
+    driveToast(`☁️ Google Drive folder-ல் ${name} சேமிக்கப்பட்டது`);
+    return true;
+  } catch (err) {
+    driveToast('Google Drive சேமிப்பு தோல்வி: ' + ((err && err.message) || err), 9000);
+    return true;
+  }
+}
+
+async function googleDriveExportDocs() {
+  try {
+    if (!googleTokenValid()) {
+      const ok = await googleConnect();
+      if (!ok) {
+        driveToast('Google Drive login ரத்து / தோல்வி', 8000);
+        return true;
+      }
+    }
+    const rootId = await googleEnsureRoot();
+    const data = fy();
+    const fyLabel = driveSafeName(String(db.currentFY).replace(/^FY\s*/i, ''), 'FY');
+    const docsId = await googleEnsureFolder(`Customer Documents ${fyLabel}`, rootId);
+
+    let photos = 0;
+    let signed = 0;
+    const rows = [['Name', 'Phone', 'Address', 'Loan Type', 'Principal', 'Rate %', 'Tenure', 'Date', 'Documents on file', 'Photo file', 'Signed agreement file']];
+
+    for (const m of data.members || []) {
+      let photoName = '';
+      let signedName = '';
+      if (m.photo) {
+        photoName = driveSafeName(m.name, 'customer') + ' - photo.jpg';
+        await googleUpload(photoName, driveDataUrlToBlob(m.photo), 'image/jpeg', docsId);
+        photos++;
+      }
+      if (m.signedFile && m.signedFile.dataUrl) {
+        signedName = driveSafeName(m.name, 'customer') + ' - ' + driveSafeName(m.signedFile.name, 'agreement');
+        await googleUpload(signedName, driveDataUrlToBlob(m.signedFile.dataUrl), m.signedFile.type || 'application/octet-stream', docsId);
+        signed++;
+      }
+      rows.push([m.name, m.phone, m.address, m.loanKind, m.principal, m.rate, m.tenure, m.date, m.docs, photoName, signedName]);
+    }
+
+    const csv = rows.map(row => row.map(cell => '"' + String(cell == null ? '' : cell).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    await googleUpload('customers.csv', '\ufeff' + csv, 'text/csv', docsId);
+
+    const partners = data.partners || [];
+    if (partners.length) {
+      const partnersId = await googleEnsureFolder('Partners', docsId);
+      const pRows = [['Name', 'Phone', 'Address', 'Deposit', 'Rate %', 'Date', 'Photo file']];
+      for (const p of partners) {
+        let photoName = '';
+        if (p.photo) {
+          photoName = driveSafeName(p.name, 'partner') + ' - photo.jpg';
+          await googleUpload(photoName, driveDataUrlToBlob(p.photo), 'image/jpeg', partnersId);
+          photos++;
+        }
+        pRows.push([p.name, p.phone, p.address, p.deposit, p.rate, p.date, photoName]);
+      }
+      const pCsv = pRows.map(row => row.map(cell => '"' + String(cell == null ? '' : cell).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+      await googleUpload('partners.csv', '\ufeff' + pCsv, 'text/csv', partnersId);
+    }
+
+    driveToast(`📤 Google Drive-ல் ${photos} photo, ${signed} ஒப்பந்தம், CSV சேமிக்கப்பட்டது`, 9000);
+    return true;
+  } catch (err) {
+    driveToast('Google Drive documents தோல்வி: ' + ((err && err.message) || err), 9000);
+    return true;
+  }
+}
+
 function driveToast(msg, ms) {
   let el = document.getElementById('driveToast');
   if (!el) {
@@ -3074,6 +3366,9 @@ async function driveShareBackup() {
 }
 
 async function driveBackup() {
+  if (googleDriveAvailable()) {
+    if (await googleDriveBackup()) return;
+  }
   if (!driveSupported()) {
     if (await driveShareBackup()) return;
     driveFallback('இந்த browser-ல் folder-க்கு நேரடியாக save செய்ய முடியாது');
@@ -3118,6 +3413,9 @@ function driveIsCancel(err) {
 }
 
 async function driveExportDocs() {
+  if (googleDriveAvailable()) {
+    if (await googleDriveExportDocs()) return;
+  }
   if (!driveSupported()) {
     driveToast('Documents-ஐ folder-க்கு ஏற்ற Chrome அல்லது Edge தேவை. Backup கோப்பில் photos ஏற்கனவே உள்ளன.', 9000);
     return;
@@ -3300,6 +3598,11 @@ function hideSplash() {
 }
 window.addEventListener('load', hideSplash);
 setTimeout(hideSplash, 4000);
+
+/* Preload Google login so the first Drive click can open its popup immediately */
+if (!driveNative() && /^https?:$/.test(location.protocol)) {
+  setTimeout(() => { if (navigator.onLine) googleLoadScript(); }, 3000);
+}
 
 if ('serviceWorker' in navigator) {
   if (isDesktopApp()) {
