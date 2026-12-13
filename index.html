@@ -2238,7 +2238,8 @@ function renderAll() {
 /* ==================== INSTALL AS APP (PWA) ==================== */
 let deferredInstallPrompt = null;
 const installBtnEl = () => document.getElementById('pwaInstallBtn');
-const isStandaloneMode = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+const isDesktopApp = () => location.hostname === 'skfinance.local';
+const isStandaloneMode = () => isDesktopApp() || window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
@@ -2281,7 +2282,14 @@ if (isStandaloneMode()) {
 renderAll();
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  if (isDesktopApp()) {
+    // The Windows app ships its files locally — never cache them, so updates always show.
+    navigator.serviceWorker.getRegistrations()
+      .then(list => list.forEach(r => r.unregister()))
+      .catch(() => {});
+  } else {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
 }
 </script>
 </body>
