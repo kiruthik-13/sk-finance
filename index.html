@@ -273,8 +273,8 @@
     background: #ffffff;
     padding: 8px 18px;
     display: flex;
-    gap: 6px;
-    overflow-x: auto;
+    flex-wrap: wrap;
+    gap: 4px 6px;
     border-bottom: 1px solid var(--border-soft);
   }
 
@@ -606,7 +606,7 @@
   /* ==================== MOBILE APP LAYOUT ==================== */
   .m-tabbar, .m-sheet-backdrop { display: none; }
 
-  @media (max-width: 1080px) {
+  @media screen and (max-width: 1080px) {
     html { -webkit-text-size-adjust: 100%; }
     body {
       -webkit-tap-highlight-color: transparent;
@@ -845,26 +845,93 @@
     }
     .dash-actions .btn-3d { width: 100%; }
 
-    /* ---------- tables: swipe sideways, keep the name column visible ---------- */
-    .table-wrap {
-      position: relative;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      -webkit-overflow-scrolling: touch;
-      border-radius: 10px;
-    }
-    .table-wrap table { width: max-content; min-width: 100%; }
+    /* ---------- tables: stacked cards, nothing hidden ---------- */
+    .table-wrap { overflow-x: auto; }
+    .table-wrap table:not(.m-cards) { width: max-content; min-width: 100%; }
     th, td { padding: 9px 10px; }
     th { font-size: 10.5px; }
     td { font-size: 12.5px; }
-    th:first-child, td:first-child {
-      position: sticky;
-      left: 0;
-      z-index: 2;
-      background: #ffffff;
-      box-shadow: 1px 0 0 var(--border-soft);
+
+    .table-wrap.m-cards-wrap {
+      border: 0;
+      border-radius: 0;
+      overflow: visible;
+      background: transparent;
     }
-    th:first-child { background: #f8fafc; }
+
+    table.m-cards {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+    }
+    table.m-cards thead { display: none; }
+    table.m-cards tbody { display: block; }
+    table.m-cards tr {
+      display: block;
+      margin-bottom: 10px;
+      padding: 12px 13px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+    }
+    table.m-cards tr:last-child { margin-bottom: 0; }
+    table.m-cards td {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 4px 0;
+      border: 0;
+      text-align: right;
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: normal;
+    }
+    table.m-cards td::before {
+      content: attr(data-label);
+      flex: 0 0 auto;
+      max-width: 46%;
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #64748b;
+      line-height: 1.45;
+    }
+    table.m-cards td:first-child {
+      display: block;
+      margin-bottom: 6px;
+      padding: 0 0 8px;
+      border-bottom: 1px solid #eef2f7;
+      text-align: left;
+      font-size: 13.5px;
+    }
+    table.m-cards td:first-child::before { display: none; }
+    table.m-cards td:empty { display: none; }
+    table.m-cards td[colspan] {
+      display: block;
+      padding: 12px 4px;
+      text-align: center;
+      color: #64748b;
+    }
+    table.m-cards td[colspan]::before { display: none; }
+    table.m-cards td.no-print {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 6px;
+      padding-top: 10px;
+      margin-top: 6px;
+      border-top: 1px dashed var(--border-soft);
+      text-align: left;
+    }
+    table.m-cards td.no-print::before { display: none; }
+    table.m-cards td.no-print .btn-3d {
+      flex: 1 1 auto;
+      min-height: 38px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+    }
 
     /* ---------- modals become bottom sheets ---------- */
     .modal-backdrop { padding: 0; align-items: flex-end; }
@@ -2644,6 +2711,28 @@ function exportExcel() {
   a.click();
 }
 
+/* ==================== MOBILE TABLE -> CARDS ==================== */
+function prepareMobileTables() {
+  document.querySelectorAll('main .table-wrap > table').forEach(t => {
+    if (t.closest('.a4-sheet')) return;
+    const labels = Array.from(t.querySelectorAll('thead th')).map(th => th.textContent.trim().replace(/\s+/g, ' '));
+    t.querySelectorAll('tbody tr').forEach(tr => {
+      Array.from(tr.children).forEach((td, i) => {
+        if (labels[i]) td.setAttribute('data-label', labels[i]);
+      });
+    });
+    t.classList.add('m-cards');
+    if (t.parentElement) t.parentElement.classList.add('m-cards-wrap');
+  });
+}
+
+let mTableRaf = 0;
+const mTableObserver = new MutationObserver(() => {
+  if (mTableRaf) return;
+  mTableRaf = requestAnimationFrame(() => { mTableRaf = 0; prepareMobileTables(); });
+});
+mTableObserver.observe(document.querySelector('main'), { childList: true, subtree: true });
+
 function renderAll() {
   renderFY();
   populateDropdowns();
@@ -2653,6 +2742,7 @@ function renderAll() {
   renderBanksAndPartners();
   renderLedger();
   renderReminders();
+  prepareMobileTables();
 }
 
 /* ==================== INSTALL AS APP (PWA) ==================== */
