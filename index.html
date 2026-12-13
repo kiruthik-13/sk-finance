@@ -4,6 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SK FINANCE LIMITED — Namakkal | 3D Executive Financial Suite</title>
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0a1428" />
+<meta name="application-name" content="SK Finance" />
 <style>
   :root {
     --navy-900: #0a1428;
@@ -2226,6 +2231,10 @@ function renderAll() {
 }
 
 renderAll();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 </script>
 </body>
 </html>
