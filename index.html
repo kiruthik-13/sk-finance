@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SK FINANCE LIMITED — Namakkal | 3D Executive Financial Suite</title>
+<style>
+  :root {
+    --navy-900: #0a1428;
+    --navy-800: #132347;
+    --navy-700: #1e3566;
+    --gold-500: #d97706;
+    --gold-400: #f59e0b;
+    --emerald-600: #059669;
+    --emerald-500: #10b981;
+    --teal-600: #0d9488;
+    --indigo-600: #4f46e5;
+    --rose-600: #e11d48;
+    --bg-canvas: #eef2f7;
+    --surface: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-soft: #dbe3ee;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background: radial-gradient(circle at top left, #f4f7fb 0%, #e6ecf5 50%, #dfe7f2 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+  }
+
+  /* FIXED / STICKY 3D TOP BRAND HEADER */
+  .sticky-shell {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 10px 28px rgba(10, 20, 40, 0.22);
+  }
+
+  header {
+    background: linear-gradient(135deg, #091224 0%, #14274e 52%, #0c1b38 100%);
+    color: #ffffff;
+    padding: 12px 20px;
+    border-bottom: 3px solid var(--gold-400);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .fy-pill {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    padding: 4px 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+
+  .fy-pill select {
+    background: transparent;
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+  }
+  .fy-pill select option {
+    color: #0f172a;
+    background: #fff;
+  }
+
+  .header-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+  }
+
+  .sk-3d-crest {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #fbbf24, #d97706);
+    color: #0a1428;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fef3c7;
+    box-shadow:
+      0 6px 0 #92400e,
+      0 12px 20px rgba(0, 0, 0, 0.45),
+      inset 0 2px 3px rgba(255, 255, 255, 0.75);
+    transform: translateY(-2px);
+    flex-shrink: 0;
+  }
+
+  .brand-titles h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    background: linear-gradient(180deg, #ffffff 15%, #fde68a 95%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    line-height: 1.2;
+  }
+
+  .brand-titles .sub-en {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #fbbf24;
+    margin-top: 2px;
+  }
+
+  .brand-titles .addr-tag {
+    font-size: 11px;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  /* 3D TACTILE BUTTONS */
+  .btn-3d {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    text-decoration: none;
+    user-select: none;
+  }
+
+  .btn-3d:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+
+  .btn-3d:active {
+    transform: translateY(2px);
+  }
+
+  .btn-emerald {
+    background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+    color: #fff;
+    box-shadow: 0 4px 0 #065f46, 0 8px 14px rgba(5, 150, 105, 0.28);
+  }
+  .btn-emerald:active { box-shadow: 0 1px 0 #065f46; }
+
+  .btn-gold {
+    background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+    color: #0a1428;
+    box-shadow: 0 4px 0 #92400e, 0 8px 14px rgba(217, 119, 6, 0.28);
+  }
+  .btn-gold:active { box-shadow: 0 1px 0 #92400e; }
+
+  .btn-navy {
+    background: linear-gradient(180deg, #25417a 0%, #132347 100%);
+    color: #fff;
+    box-shadow: 0 4px 0 #080f21, 0 8px 14px rgba(19, 35, 71, 0.28);
+  }
+  .btn-navy:active { box-shadow: 0 1px 0 #080f21; }
+
+  .btn-indigo {
+    background: linear-gradient(180deg, #6366f1 0%, #4338ca 100%);
+    color: #fff;
+    box-shadow: 0 4px 0 #312e81, 0 8px 14px rgba(79, 70, 229, 0.26);
+  }
+  .btn-indigo:active { box-shadow: 0 1px 0 #312e81; }
+
+  .btn-rose {
+    background: linear-gradient(180deg, #f43f5e 0%, #be123c 100%);
+    color: #fff;
+    box-shadow: 0 4px 0 #881337, 0 6px 12px rgba(225, 29, 72, 0.24);
+  }
+  .btn-rose:active { box-shadow: 0 1px 0 #881337; }
+
+  .btn-soft {
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 3px 0 #cbd5e1, 0 5px 10px rgba(15, 23, 42, 0.08);
+  }
+  .btn-soft:active { box-shadow: 0 1px 0 #cbd5e1; }
+
+  /* STICKY 3D NAVIGATION TABS */
+  nav.main-nav {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    padding: 9px 18px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    border-bottom: 1px solid #cbd5e1;
+  }
+
+  nav.main-nav button {
+    background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #cbd5e1;
+    transition: all 0.14s ease;
+  }
+
+  nav.main-nav button:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #edf2f7 100%);
+    transform: translateY(-1px);
+  }
+
+  nav.main-nav button.active {
+    background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+    color: #ffffff;
+    border-color: #0f172a;
+    box-shadow: 0 4px 0 #d97706, 0 8px 16px rgba(15, 23, 42, 0.25);
+    transform: translateY(-1px);
+  }
+
+  main {
+    max-width: 1340px;
+    margin: 20px auto;
+    padding: 0 18px 54px;
+  }
+
+  /* 3D ELEVATED CARDS & UNIQUE DASHBOARD PALETTE */
+  .card-3d {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 18px;
+    padding: 20px;
+    border: 1px solid #dbe3ee;
+    box-shadow:
+      0 10px 24px -6px rgba(15, 23, 42, 0.1),
+      0 4px 0 #d5dfec,
+      inset 0 1px 0 #ffffff;
+    margin-bottom: 20px;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .kpi-3d {
+    border-radius: 18px;
+    padding: 18px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.18s cubic-bezier(.2,.8,.2,1), box-shadow 0.18s ease;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+  }
+
+  .kpi-3d:hover {
+    transform: translateY(-4px) scale(1.01);
+  }
+
+  .kpi-3d::after {
+    content: "";
+    position: absolute;
+    top: -35%;
+    right: -20%;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+  }
+
+  /* UNIQUE MILD PASTEL 3D THEMES */
+  .theme-sky {
+    background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%);
+    box-shadow: 0 6px 0 #7dd3fc, 0 14px 24px rgba(14, 165, 233, 0.16);
+    color: #0c4a6e;
+  }
+  .theme-mint {
+    background: linear-gradient(145deg, #d1fae5 0%, #a7f3d0 100%);
+    box-shadow: 0 6px 0 #6ee7b7, 0 14px 24px rgba(16, 185, 129, 0.16);
+    color: #064e3b;
+  }
+  .theme-amber {
+    background: linear-gradient(145deg, #fef3c7 0%, #fde68a 100%);
+    box-shadow: 0 6px 0 #fcd34d, 0 14px 24px rgba(245, 158, 11, 0.18);
+    color: #78350f;
+  }
+  .theme-lavender {
+    background: linear-gradient(145deg, #ede9fe 0%, #ddd6fe 100%);
+    box-shadow: 0 6px 0 #c4b5fd, 0 14px 24px rgba(139, 92, 246, 0.16);
+    color: #4c1d95;
+  }
+  .theme-teal {
+    background: linear-gradient(145deg, #ccfbf1 0%, #99f6e4 100%);
+    box-shadow: 0 6px 0 #5eead4, 0 14px 24px rgba(20, 184, 166, 0.16);
+    color: #134e4a;
+  }
+  .theme-rose {
+    background: linear-gradient(145deg, #ffe4e6 0%, #fecdd3 100%);
+    box-shadow: 0 6px 0 #fda4af, 0 14px 24px rgba(244, 63, 94, 0.15);
+    color: #881337;
+  }
+
+  .kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .kpi-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    opacity: 0.88;
+  }
+
+  .kpi-val {
+    font-size: 25px;
+    font-weight: 900;
+    margin: 8px 0 4px;
+    letter-spacing: -0.3px;
+  }
+
+  .kpi-sub {
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.9;
+  }
+
+  .quick-chip {
+    background: rgba(255, 255, 255, 0.85);
+    color: #0f172a;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 0 rgba(15, 23, 42, 0.15);
+  }
+  .quick-chip:hover {
+    background: #ffffff;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px;
+    align-items: end;
+  }
+
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 13.5px;
+    color: #0f172a;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  }
+
+  input:disabled {
+    background: #f1f5f9;
+    color: #64748b;
+    font-weight: 700;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid #dbe3ee;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: #fff;
+  }
+
+  th {
+    background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+    color: #0f172a;
+    font-weight: 800;
+    padding: 11px 12px;
+    text-align: left;
+    border-bottom: 2px solid #cbd5e1;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+  }
+
+  tr.clickable-row:hover {
+    background: #fefce8;
+    cursor: pointer;
+  }
+
+  .avatar-thumb {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid #d97706;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    background: #f1f5f9;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .b-green { background: #d1fae5; color: #065f46; }
+  .b-amber { background: #fef3c7; color: #92400e; }
+  .b-blue { background: #dbeafe; color: #1e40af; }
+  .b-purple { background: #ede9fe; color: #5b21b6; }
+  .b-red { background: #fee2e2; color: #991b1b; }
+
+  .mode-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .mode-pill {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    font-weight: 800;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .mode-pill.selected {
+    border-color: #059669;
+    background: #d1fae5;
+    color: #065f46;
+    box-shadow: 0 3px 0 #059669;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 18px;
+  }
+
+  .hidden { display: none !important; }
+
+  /* MODAL */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 20, 40, 0.68);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 200;
+  }
+
+  .modal-box {
+    background: #ffffff;
+    border-radius: 18px;
+    max-width: 880px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 24px 48px rgba(0,0,0,0.35);
+    border: 2px solid #d97706;
+  }
+
+  /* A4 AGREEMENT & PRINT SHEET */
+  .a4-sheet {
+    background: #ffffff;
+    border: 2px solid #0f172a;
+    padding: 24px;
+    border-radius: 10px;
+    line-height: 1.55;
+  }
+
+  @media print {
+    .sticky-shell, .no-print { display: none !important; }
+    body { background: #fff !important; }
+    main { margin: 0; padding: 0; max-width: 100%; }
+    .card-3d { box-shadow: none !important; border: none !important; padding: 0 !important; }
+    .modal-backdrop { position: static; background: none; padding: 0; }
+    .modal-box { box-shadow: none; border: none; max-height: none; padding: 0; }
+  }
+
+  @media (max-width: 860px) {
+    header {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .header-left, .header-right {
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="sticky-shell">
+  <header>
+    <div class="header-left">
+      <div class="fy-pill">
+        <span style="font-size:11px;color:#fde68a;font-weight:800;">FY:</span>
+        <select id="fySelect" onchange="switchFY(this.value)"></select>
+      </div>
+      <button class="btn-3d btn-gold" onclick="rolloverFY()">+ New FY</button>
+      <span id="saveStatus" style="font-size:11px;color:#a7f3d0;font-weight:700;">● Auto-Saved</span>
+    </div>
+
+    <div class="header-center">
+      <div class="sk-3d-crest">SK</div>
+      <div class="brand-titles">
+        <h1>எஸ் கே பைனான்ஸ் லிமிடெட்</h1>
+        <div class="sub-en">SK FINANCE LIMITED</div>
+        <div class="addr-tag">நாமக்கல் (Namakkal) • சொத்து • கடன் • EMI • வட்டி • பார்ட்னர்ஷிப்</div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button class="btn-3d btn-emerald" onclick="backupJSON()">💾 Backup</button>
+      <label class="btn-3d btn-soft" style="margin:0;">
+        📂 Restore <input type="file" accept=".json" onchange="restoreJSON(event)" style="display:none;" />
+      </label>
+      <button class="btn-3d btn-navy" onclick="exportExcel()">📊 Excel</button>
+      <button class="btn-3d btn-indigo" onclick="window.print()">🖨️ A4 Print</button>
+      <button id="clearSampleBtn" class="btn-3d btn-rose" onclick="handleClearSample()">🗑️ Clear Sample</button>
+    </div>
+  </header>
+
+  <nav class="main-nav" id="mainNav">
+    <button class="active" data-tab="dashboard" onclick="switchTab('dashboard')">🏠 டாஷ்போர்டு (Dashboard)</button>
+    <button data-tab="emi" onclick="switchTab('emi')">📘 EMI கடன் & வரவு</button>
+    <button data-tab="interest" onclick="switchTab('interest')">📙 வட்டி மட்டும் கடன் & வரவு</button>
+    <button data-tab="banksPartners" onclick="switchTab('banksPartners')">🏦 பேங்க், பார்ட்னர்ஷிப் & அசட்</button>
+    <button data-tab="ledger" onclick="switchTab('ledger')">📒 வரவு / செலவு / பொறுப்புகள்</button>
+    <button data-tab="crm" onclick="switchTab('crm')">📞 அட்ரஸ் ரிமைண்டர் & WhatsApp</button>
+    <button data-tab="agreement" onclick="switchTab('agreement')">📜 ஒப்பந்தம் & ரூல்ஸ் (A4)</button>
+  </nav>
+</div>
+
+<main>
+  <!-- ==================== 1. DASHBOARD ==================== -->
+  <section id="tab-dashboard">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+      <div>
+        <h2 style="margin:0;color:#0f172a;font-size:20px;">நிதி நிலை & பணப்புழக்க சுருக்கம் (<span id="dashFyLabel"></span>)</h2>
+        <small style="color:#475569;font-weight:600;">கீழே உள்ள எந்தவொரு 3D அட்டையையும் அல்லது "+ சேர்" பொத்தானையும் தொட்டால் நேரடியாக உள்ளே சென்று பதிவு செய்யலாம்.</small>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-3d btn-navy" onclick="goAndFocus('emi','emiName')">+ EMI கடன் சேர்</button>
+        <button class="btn-3d btn-gold" onclick="goAndFocus('interest','intName')">+ வட்டி நபர் சேர்</button>
+        <button class="btn-3d btn-emerald" onclick="goAndFocus('banksPartners','bankName')">+ பேங்க் சேர்</button>
+        <button class="btn-3d btn-indigo" onclick="goAndFocus('banksPartners','partnerName')">+ பார்ட்னர் சேர்</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="dashKpiGrid"></div>
+
+    <div class="two-col">
+      <div class="card-3d" style="border-top:4px solid #059669;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="margin:0;color:#065f46;">🏦 பேங்க் & கேஷ் இருப்பு சுருக்கம்</h3>
+          <button class="btn-3d btn-emerald" onclick="goAndFocus('banksPartners','bankName')">+ பேங்க் / கேஷ் சேர்</button>
+        </div>
+        <div id="dashBankList"></div>
+      </div>
+
+      <div class="card-3d" style="border-top:4px solid #4f46e5;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="margin:0;color:#3730a3;">🤝 பார்ட்னர்ஷிப் கேஷ் இருப்பு & வட்டி</h3>
+          <button class="btn-3d btn-indigo" onclick="goAndFocus('banksPartners','partnerName')">+ பார்ட்னர் சேர்</button>
+        </div>
+        <div id="dashPartnerList"></div>
+      </div>
+    </div>
+
+    <div class="card-3d" style="border-top:4px solid #d97706;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h3 style="margin:0;color:#92400e;">📊 அசல் & கடன் சுருக்கம் (Principal & Loan Overview)</h3>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-3d btn-soft" onclick="switchTab('emi')">EMI பட்டியல் காண்க →</button>
+          <button class="btn-3d btn-soft" onclick="switchTab('interest')">வட்டி பட்டியல் காண்க →</button>
+        </div>
+      </div>
+      <div id="dashPrincipalOverview"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. EMI LOANS & COLLECTION ==================== -->
+  <section id="tab-emi" class="hidden">
+    <div class="card-3d no-print" style="border-top:4px solid #1e3a8a;">
+      <h3 style="margin-top:0;color:#1e3a8a;">📘 புதிய EMI கடன் நபர் சேர்த்தல் / திருத்தம் (Fixed Tenure EMI)</h3>
+      <form id="emiForm" onsubmit="saveEmiMember(event)">
+        <input type="hidden" id="emiEditId" />
+        <div class="form-grid">
+          <div class="field"><label>நபர் பெயர் (Name) *</label><input id="emiName" required placeholder="வாடிக்கையாளர் பெயர்" /></div>
+          <div class="field"><label>மொபைல் எண் (Phone) *</label><input id="emiPhone" required placeholder="10 இலக்க எண்" /></div>
+          <div class="field"><label>முகவரி (Address)</label><input id="emiAddress" placeholder="நாமக்கல் / ஊர்" /></div>
+          <div class="field"><label>கடன் அசல் தொகை (₹) *</label><input id="emiPrincipal" type="number" required oninput="updateEmiPreview()" placeholder="100000" /></div>
+          <div class="field"><label>மாத வட்டி % *</label><input id="emiRate" type="number" step="0.1" required oninput="updateEmiPreview()" placeholder="2" /></div>
+          <div class="field"><label>தவணை மாதங்கள் (Months) *</label><input id="emiTenure" type="number" min="1" required oninput="updateEmiPreview()" placeholder="12" /></div>
+          <div class="field"><label>கடன் தேதி</label><input id="emiDate" type="date" /></div>
+          <div class="field"><label>பிணைய ஆவணங்கள்</label><input id="emiDocs" placeholder="Aadhaar, RC Book, Cheque" /></div>
+          <div class="field">
+            <label>📷 போட்டோ (JPEG / PNG)</label>
+            <input id="emiPhotoInput" type="file" accept="image/jpeg,image/png" onchange="handlePhotoUpload(event, 'emiPhotoData', 'emiPhotoPreview')" />
+            <input type="hidden" id="emiPhotoData" />
+          </div>
+          <div class="field" style="display:flex;align-items:center;gap:8px;">
+            <img id="emiPhotoPreview" class="avatar-thumb hidden" alt="Preview" />
+            <button type="button" class="btn-3d btn-soft" onclick="clearPhoto('emiPhotoData','emiPhotoPreview','emiPhotoInput')">போட்டோ நீக்கு</button>
+          </div>
+        </div>
+        <div id="emiCalcBanner" style="margin-top:12px;padding:10px 14px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;font-weight:700;color:#1e40af;">
+          மாத EMI கணக்கீடு: அசல், வட்டி % மற்றும் மாதங்களை உள்ளிடவும்.
+        </div>
+        <div style="margin-top:12px;display:flex;gap:10px;">
+          <button type="submit" class="btn-3d btn-navy">💾 EMI கடன் சேமி</button>
+          <button type="button" class="btn-3d btn-soft" onclick="resetEmiForm()">புதிய படிவம் (Reset)</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- EMI COLLECTION FORM -->
+    <div class="card-3d no-print" style="border-top:4px solid #059669;">
+      <h3 style="margin-top:0;color:#065f46;">💰 EMI தவணை வரவு பதிவு (EMI Collection Receipt)</h3>
+      <form onsubmit="saveEmiReceipt(event)">
+        <input type="hidden" id="emiRecEditId" />
+        <div class="mode-pills" id="emiPayModePills">
+          <button type="button" class="mode-pill selected" onclick="setPayMode('emiRecPayMode','UPI மூலம்',this)">📱 UPI மூலம் (GPay/PhonePe)</button>
+          <button type="button" class="mode-pill" onclick="setPayMode('emiRecPayMode','பேங்க் மூலம்',this)">🏦 பேங்க் மூலம் (NEFT/IMPS)</button>
+          <button type="button" class="mode-pill" onclick="setPayMode('emiRecPayMode','கேஷ் கையில் வாங்கியது',this)">💵 கேஷ் கையில் வாங்கியது</button>
+        </div>
+        <input type="hidden" id="emiRecPayMode" value="UPI மூலம்" />
+        <div class="form-grid">
+          <div class="field"><label>EMI வாடிக்கையாளர் *</label><select id="emiRecMember" required onchange="fillSuggestedEmi()"></select></div>
+          <div class="field"><label>வரவு தொகை (₹) *</label><input id="emiRecAmount" type="number" required /></div>
+          <div class="field"><label>வரவு தேதி *</label><input id="emiRecDate" type="date" required /></div>
+          <div class="field"><label>வரவு சேரும் பேங்க் / கேஷ் கணக்கு</label><select id="emiRecBank"></select></div>
+          <div class="field"><label>குறிப்பு (Note)</label><input id="emiRecNote" placeholder="மாத தவணை வரவு" /></div>
+          <div class="field"><button type="submit" class="btn-3d btn-emerald" style="width:100%;">✅ EMI வரவு சேமி</button></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="card-3d">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <h3 style="margin:0;">📘 EMI கடன் நபர்கள் பட்டியல் (நபரை கிளிக் செய்தால் தனி A4 செட்டில்மெண்ட் சீட் திறக்கும்)</h3>
+        <input id="emiSearch" style="max-width:260px;" placeholder="பெயர் / போன் தேடுக..." oninput="renderEmiSection()" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>போட்டோ & நபர் விவரம்</th>
+              <th>அசல் (₹)</th>
+              <th>வட்டி % & மாதம்</th>
+              <th>மாத EMI (₹)</th>
+              <th>மொத்த வரவு (Paid)</th>
+              <th>மீதம் பாக்கி (Balance)</th>
+              <th class="no-print">நடவடிக்கை</th>
+            </tr>
+          </thead>
+          <tbody id="emiTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card-3d">
+      <h3 style="margin-top:0;">🧾 EMI வரவு ரசீதுகள் பட்டியல்</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>தேதி</th><th>நபர் பெயர்</th><th>பெற்ற முறை</th><th>வங்கி / கேஷ்</th><th>தொகை (₹)</th><th>குறிப்பு</th><th class="no-print">திருத்தம் / நீக்கு</th></tr>
+          </thead>
+          <tbody id="emiReceiptBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. INTEREST-ONLY LOANS & COLLECTION ==================== -->
+  <section id="tab-interest" class="hidden">
+    <div class="card-3d no-print" style="border-top:4px solid #d97706;">
+      <h3 style="margin-top:0;color:#92400e;">📙 வட்டி மட்டும் கடன் நபர் சேர்த்தல் (Interest-Only — தவணை 0 மாதங்கள்)</h3>
+      <p style="margin-top:0;font-size:12.5px;color:#78350f;background:#fef3c7;padding:8px 12px;border-radius:8px;">
+        <strong>குறிப்பு:</strong> வட்டி மட்டும் கடனில் தவணை மாதங்கள் <strong>0</strong> ஆக இருக்கும். மாத வட்டி வரவு வைக்கும்போது <strong>அசல் தொகை குறையாமல் அப்படியே இருக்கும்</strong>; அசலை முழுமையாகத் திருப்பிச் செலுத்தும்போது மட்டுமே கணக்கு குளோஸ் ஆகும்.
+      </p>
+      <form id="intForm" onsubmit="saveIntMember(event)">
+        <input type="hidden" id="intEditId" />
+        <div class="form-grid">
+          <div class="field"><label>நபர் பெயர் (Name) *</label><input id="intName" required placeholder="வாடிக்கையாளர் பெயர்" /></div>
+          <div class="field"><label>மொபைல் எண் (Phone) *</label><input id="intPhone" required placeholder="10 இலக்க எண்" /></div>
+          <div class="field"><label>முகவரி (Address)</label><input id="intAddress" placeholder="நாமக்கல் / ஊர்" /></div>
+          <div class="field"><label>கடன் அசல் தொகை (₹) *</label><input id="intPrincipal" type="number" required oninput="updateIntPreview()" placeholder="100000" /></div>
+          <div class="field"><label>மாத வட்டி % *</label><input id="intRate" type="number" step="0.1" required oninput="updateIntPreview()" placeholder="2" /></div>
+          <div class="field"><label>தவணை மாதங்கள் (Fixed 0)</label><input id="intTenure" value="0 (வட்டி மட்டும்)" disabled /></div>
+          <div class="field"><label>கடன் தேதி</label><input id="intDate" type="date" /></div>
+          <div class="field"><label>பிணைய ஆவணங்கள்</label><input id="intDocs" placeholder="Home Doc, Gold, RC Book" /></div>
+          <div class="field">
+            <label>📷 போட்டோ (JPEG / PNG)</label>
+            <input id="intPhotoInput" type="file" accept="image/jpeg,image/png" onchange="handlePhotoUpload(event, 'intPhotoData', 'intPhotoPreview')" />
+            <input type="hidden" id="intPhotoData" />
+          </div>
+          <div class="field" style="display:flex;align-items:center;gap:8px;">
+            <img id="intPhotoPreview" class="avatar-thumb hidden" alt="Preview" />
+            <button type="button" class="btn-3d btn-soft" onclick="clearPhoto('intPhotoData','intPhotoPreview','intPhotoInput')">போட்டோ நீக்கு</button>
+          </div>
+        </div>
+        <div id="intCalcBanner" style="margin-top:12px;padding:10px 14px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;font-weight:700;color:#92400e;">
+          மாதாந்திர வட்டி: அசல் மற்றும் வட்டி % உள்ளிடவும்.
+        </div>
+        <div style="margin-top:12px;display:flex;gap:10px;">
+          <button type="submit" class="btn-3d btn-gold">💾 வட்டி கடன் சேமி</button>
+          <button type="button" class="btn-3d btn-soft" onclick="resetIntForm()">புதிய படிவம் (Reset)</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- INTEREST OR PRINCIPAL COLLECTION -->
+    <div class="card-3d no-print" style="border-top:4px solid #0d9488;">
+      <h3 style="margin-top:0;color:#115e59;">💸 வட்டி வரவு / அசல் திரும்பப் பெறுதல் (Interest / Principal Collection)</h3>
+      <form onsubmit="saveIntReceipt(event)">
+        <input type="hidden" id="intRecEditId" />
+        <div class="mode-pills" id="intTypePills">
+          <button type="button" class="mode-pill selected" onclick="setPayMode('intRecKind','Interest வரவு',this)">📙 மாத வட்டி வரவு மட்டும் (அசல் குறையாது)</button>
+          <button type="button" class="mode-pill" onclick="setPayMode('intRecKind','Principal வரவு',this)">📗 அசல் திரும்பப் பெறுதல் (Principal Settlement)</button>
+        </div>
+        <input type="hidden" id="intRecKind" value="Interest வரவு" />
+
+        <div class="mode-pills" id="intPayModePills">
+          <button type="button" class="mode-pill selected" onclick="setPayMode('intRecPayMode','UPI மூலம்',this)">📱 UPI மூலம்</button>
+          <button type="button" class="mode-pill" onclick="setPayMode('intRecPayMode','பேங்க் மூலம்',this)">🏦 பேங்க் மூலம்</button>
+          <button type="button" class="mode-pill" onclick="setPayMode('intRecPayMode','கேஷ் கையில் வாங்கியது',this)">💵 கேஷ் கையில் வாங்கியது</button>
+        </div>
+        <input type="hidden" id="intRecPayMode" value="UPI மூலம்" />
+
+        <div class="form-grid">
+          <div class="field"><label>வட்டி கடன் நபர் *</label><select id="intRecMember" required onchange="fillSuggestedInt()"></select></div>
+          <div class="field"><label>வரவு தொகை (₹) *</label><input id="intRecAmount" type="number" required /></div>
+          <div class="field"><label>வரவு தேதி *</label><input id="intRecDate" type="date" required /></div>
+          <div class="field"><label>வரவு சேரும் பேங்க் / கேஷ் கணக்கு</label><select id="intRecBank"></select></div>
+          <div class="field"><label>குறிப்பு (Note)</label><input id="intRecNote" placeholder="மாத வட்டி / அசல் வரவு" /></div>
+          <div class="field"><button type="submit" class="btn-3d btn-emerald" style="width:100%;">✅ வரவு பதிவு செய்</button></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="card-3d">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <h3 style="margin:0;">📙 வட்டி மட்டும் கடன் நபர்கள் பட்டியல் (நபரை கிளிக் செய்தால் தனி A4 சீட் திறக்கும்)</h3>
+        <input id="intSearch" style="max-width:260px;" placeholder="பெயர் / போன் தேடுக..." oninput="renderInterestSection()" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>போட்டோ & நபர் விவரம்</th>
+              <th>அசல் (Original ₹)</th>
+              <th>வட்டி % & மாத வட்டி</th>
+              <th>இதுவரை கட்டிய வட்டி</th>
+              <th>மீதமுள்ள அசல் (Principal Balance)</th>
+              <th>நிலை</th>
+              <th class="no-print">நடவடிக்கை</th>
+            </tr>
+          </thead>
+          <tbody id="intTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card-3d">
+      <h3 style="margin-top:0;">🧾 வட்டி & அசல் வரவு ரசீதுகள் பட்டியல்</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>தேதி</th><th>நபர் பெயர்</th><th>வரவு வகை</th><th>பெற்ற முறை</th><th>தொகை (₹)</th><th>குறிப்பு</th><th class="no-print">திருத்தம் / நீக்கு</th></tr>
+          </thead>
+          <tbody id="intReceiptBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. BANKS, PARTNERSHIP & ASSETS ==================== -->
+  <section id="tab-banksPartners" class="hidden">
+    <div class="two-col">
+      <!-- BANK & CASH BALANCE -->
+      <div class="card-3d" style="border-top:4px solid #059669;">
+        <h3 style="margin-top:0;color:#065f46;">🏦 பேங்க் & கேஷ் இருப்பு (Bank, Cash & Assets)</h3>
+        <form onsubmit="saveBankAsset(event)" class="no-print">
+          <input type="hidden" id="bankEditId" />
+          <div class="form-grid">
+            <div class="field">
+              <label>வகை (Category)</label>
+              <select id="bankCategory">
+                <option value="Bank Balance">பேங்க் இருப்பு (Bank Account)</option>
+                <option value="Cash in Hand">கேஷ் கையிருப்பு (Cash in Hand)</option>
+                <option value="Fixed Asset">நிரந்தர சொத்து (Property / Gold / Office)</option>
+              </select>
+            </div>
+            <div class="field"><label>வங்கி / சொத்து பெயர் *</label><input id="bankName" required placeholder="SBI / Indian Bank / Office Cash" /></div>
+            <div class="field"><label>கணக்கு எண் / விவரம்</label><input id="bankAccNo" placeholder="A/c No அல்லது விவரம்" /></div>
+            <div class="field"><label>இருப்புத் தொகை (₹) *</label><input id="bankBalance" type="number" required placeholder="250000" /></div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;">
+            <button type="submit" class="btn-3d btn-emerald">💾 பேங்க் / அசட் சேமி</button>
+            <button type="button" class="btn-3d btn-soft" onclick="resetBankForm()">Reset</button>
+          </div>
+        </form>
+
+        <div class="table-wrap" style="margin-top:14px;">
+          <table>
+            <thead><tr><th>வகை & பெயர்</th><th>விவரம்</th><th>இருப்பு (₹)</th><th class="no-print">திருத்தம் / நீக்கு</th></tr></thead>
+            <tbody id="bankTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PARTNERSHIP CASH BALANCE & MONTHLY INTEREST -->
+      <div class="card-3d" style="border-top:4px solid #4f46e5;">
+        <h3 style="margin-top:0;color:#3730a3;">🤝 பார்ட்னர்ஷிப் கேஷ் இருப்பு & மாத வட்டி</h3>
+        <form onsubmit="savePartner(event)" class="no-print">
+          <input type="hidden" id="partnerEditId" />
+          <div class="form-grid">
+            <div class="field"><label>பார்ட்னர் பெயர் *</label><input id="partnerName" required placeholder="பார்ட்னர் பெயர்" /></div>
+            <div class="field"><label>போன் எண் *</label><input id="partnerPhone" required placeholder="9876543210" /></div>
+            <div class="field"><label>முகவரி (Address) *</label><input id="partnerAddress" required placeholder="நாமக்கல்" /></div>
+            <div class="field"><label>வைப்புத் தொகை (Deposit ₹) *</label><input id="partnerDeposit" type="number" required placeholder="500000" /></div>
+            <div class="field"><label>மாத வட்டி % *</label><input id="partnerRate" type="number" step="0.1" required placeholder="1.5" /></div>
+            <div class="field"><label>வைப்பு தேதி</label><input id="partnerDate" type="date" /></div>
+            <div class="field">
+              <label>📷 பார்ட்னர் போட்டோ (JPEG/PNG)</label>
+              <input id="partnerPhotoInput" type="file" accept="image/jpeg,image/png" onchange="handlePhotoUpload(event,'partnerPhotoData','partnerPhotoPreview')" />
+              <input type="hidden" id="partnerPhotoData" />
+            </div>
+            <div class="field" style="display:flex;align-items:center;gap:8px;">
+              <img id="partnerPhotoPreview" class="avatar-thumb hidden" alt="Partner" />
+              <button type="button" class="btn-3d btn-soft" onclick="clearPhoto('partnerPhotoData','partnerPhotoPreview','partnerPhotoInput')">நீக்கு</button>
+            </div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;">
+            <button type="submit" class="btn-3d btn-indigo">💾 பார்ட்னர் சேமி</button>
+            <button type="button" class="btn-3d btn-soft" onclick="resetPartnerForm()">Reset</button>
+          </div>
+        </form>
+
+        <div class="table-wrap" style="margin-top:14px;">
+          <table>
+            <thead><tr><th>போட்டோ & பார்ட்னர்</th><th>வைப்புத் தொகை</th><th>மாத வட்டி</th><th>வழங்கிய வட்டி</th><th class="no-print">நடவடிக்கை</th></tr></thead>
+            <tbody id="partnerTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARTNER MONTHLY INTEREST PAYOUT LOG -->
+    <div class="card-3d" style="border-top:4px solid #7c3aed;">
+      <h3 style="margin-top:0;color:#5b21b6;">💸 பார்ட்னர் மாத வட்டி பதிவு (Monthly Partner Interest Log)</h3>
+      <form onsubmit="savePartnerInterestLog(event)" class="no-print">
+        <input type="hidden" id="pLogEditId" />
+        <div class="form-grid">
+          <div class="field"><label>பார்ட்னர் தேர்வு *</label><select id="pLogPartner" required onchange="fillSuggestedPartnerInt()"></select></div>
+          <div class="field"><label>மாதம் (Month)</label><input id="pLogMonth" placeholder="December 2026" required /></div>
+          <div class="field"><label>வட்டி தொகை (₹) *</label><input id="pLogAmount" type="number" required /></div>
+          <div class="field">
+            <label>வழங்கிய முறை</label>
+            <select id="pLogMode">
+              <option value="UPI மூலம்">UPI மூலம்</option>
+              <option value="பேங்க் மூலம்">பேங்க் மூலம்</option>
+              <option value="கேஷ் கையில்">கேஷ் கையில்</option>
+            </select>
+          </div>
+          <div class="field"><label>தேதி</label><input id="pLogDate" type="date" required /></div>
+          <div class="field"><button type="submit" class="btn-3d btn-indigo" style="width:100%;">✅ வட்டி பதிவு சேமி</button></div>
+        </div>
+      </form>
+      <div class="table-wrap" style="margin-top:14px;">
+        <table>
+          <thead><tr><th>தேதி</th><th>பார்ட்னர்</th><th>மாதம்</th><th>முறை</th><th>வட்டி தொகை (₹)</th><th class="no-print">திருத்தம் / நீக்கு</th></tr></thead>
+          <tbody id="pLogTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. INCOME / EXPENSE / LIABILITY LEDGER ==================== -->
+  <section id="tab-ledger" class="hidden">
+    <div class="card-3d no-print" style="border-top:4px solid #0f172a;">
+      <h3 style="margin-top:0;">📒 இதர வரவு / செலவு / பொறுப்புகள் பதிவு (Income, Expense & Liabilities)</h3>
+      <form onsubmit="saveLedgerEntry(event)">
+        <input type="hidden" id="ledEditId" />
+        <div class="form-grid">
+          <div class="field">
+            <label>வகை (Category)</label>
+            <select id="ledType">
+              <option value="Income">Income (வருமானம் / ஆவணக் கட்டணம்)</option>
+              <option value="Expense">Expense (அலுவலக செலவு / சம்பளம்)</option>
+              <option value="Liability">Liability (வெளிக் கடன் பொறுப்பு)</option>
+            </select>
+          </div>
+          <div class="field"><label>விவரம் (Description) *</label><input id="ledTitle" required placeholder="Office Rent / Document Fee" /></div>
+          <div class="field"><label>தொகை (₹) *</label><input id="ledAmount" type="number" required /></div>
+          <div class="field"><label>தேதி *</label><input id="ledDate" type="date" required /></div>
+          <div class="field"><button type="submit" class="btn-3d btn-navy" style="width:100%;">💾 பதிவு சேமி</button></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="card-3d">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>தேதி</th><th>வகை</th><th>விவரம்</th><th>தொகை (₹)</th><th class="no-print">திருத்தம் / நீக்கு</th></tr></thead>
+          <tbody id="ledgerTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. ADDRESS REMINDER, SCHEDULED CALLS & WHATSAPP ==================== -->
+  <section id="tab-crm" class="hidden">
+    <div class="card-3d no-print" style="border-top:4px solid #059669;">
+      <h3 style="margin-top:0;color:#065f46;">📞 அட்ரஸ் ரிமைண்டர் & செட்யூல்டு போன் கால் (Address Reminder & Scheduled Calls)</h3>
+      <form onsubmit="saveReminder(event)">
+        <input type="hidden" id="remEditId" />
+        <div class="form-grid">
+          <div class="field"><label>நபர் பெயர் *</label><input id="remName" required placeholder="வாடிக்கையாளர் பெயர்" /></div>
+          <div class="field"><label>போன் எண் *</label><input id="remPhone" required placeholder="9876543210" /></div>
+          <div class="field"><label>முகவரி (Address) *</label><input id="remAddress" required placeholder="கதவு எண், தெரு, நாமக்கல்" /></div>
+          <div class="field"><label>செட்யூல்டு தேதி & நேரம் *</label><input id="remDate" type="datetime-local" required /></div>
+          <div class="field"><label>ரிமைண்டர் குறிப்பு *</label><input id="remNote" required placeholder="EMI / வட்டி வசூல் நேரில் சந்திப்பு" /></div>
+          <div class="field"><button type="submit" class="btn-3d btn-emerald" style="width:100%;">🔔 ரிமைண்டர் சேமி</button></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="card-3d">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>தேதி & நேரம்</th><th>நபர் & முகவரி</th><th>குறிப்பு</th><th class="no-print">Call / WhatsApp / திருத்தம்</th></tr></thead>
+          <tbody id="remTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. SK FINANCE AGREEMENT, RULES & SIGNED UPLOAD ==================== -->
+  <section id="tab-agreement" class="hidden">
+    <div class="card-3d no-print" style="border-top:4px solid #d97706;">
+      <h3 style="margin-top:0;color:#92400e;">📜 கடன் ஒப்பந்தப் பத்திரம் & விதிமுறைகள் (Download A4 & Upload Signed Copy)</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label>ஒப்பந்த நபரைத் தேர்ந்தெடுக்கவும் (EMI / வட்டி நபர்)</label>
+          <select id="agrMemberSelect" onchange="renderAgreementPreview()"></select>
+        </div>
+        <div class="field" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-3d btn-navy" onclick="window.print()">🖨️ A4 ஒப்பந்தம் பிரிண்ட் / PDF</button>
+          <button type="button" class="btn-3d btn-gold" onclick="downloadAgreementDoc()">⬇️ ஒப்பந்தம் டவுன்லோட் (.html)</button>
+        </div>
+        <div class="field">
+          <label>📤 கையொப்பமிட்ட ஒப்பந்த நகலை இணைக்கவும் (JPEG / PNG / PDF)</label>
+          <input type="file" accept="image/jpeg,image/png,application/pdf" onchange="uploadSignedAgreement(event)" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card-3d" id="agreementPreviewArea"></div>
+
+    <div class="card-3d no-print">
+      <h3 style="margin-top:0;">🗂️ கையொப்பமிட்டு இணைக்கப்பட்ட ஒப்பந்த ஆவணங்கள் (Signed Agreements Vault)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>நபர் பெயர்</th><th>கடன் வகை & அசல்</th><th>இணைக்கப்பட்ட கோப்பு</th><th>தேதி</th><th>பார்வை / டவுன்லோட்</th></tr></thead>
+          <tbody id="signedVaultBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- INDIVIDUAL A4 STATEMENT MODAL -->
+<div id="a4Modal" class="modal-backdrop hidden">
+  <div class="modal-box" id="a4ModalBody"></div>
+</div>
+
+<script>
+const DB_KEY = 'SK_FINANCE_NAMAKKAL_3D_V1';
+let clearStep = 0;
+let clearTimer = null;
+
+const defaultData = {
+  currentFY: 'FY 2026-27',
+  fys: {
+    'FY 2026-27': {
+      members: [
+        {
+          id: 101,
+          loanKind: 'EMI',
+          name: 'முருகேசன் (Murugesan)',
+          phone: '9876543210',
+          address: '14, துறையூர் ரோடு, நாமக்கல்',
+          principal: 100000,
+          rate: 2,
+          tenure: 12,
+          date: '2026-10-01',
+          docs: 'Aadhaar, PAN, Car RC Original',
+          photo: '',
+          signedFile: null
+        },
+        {
+          id: 102,
+          loanKind: 'INTEREST',
+          name: 'செந்தில் குமார் (Senthil Kumar)',
+          phone: '9842712345',
+          address: '45, சேலம் ரோடு, நாமக்கல்',
+          principal: 200000,
+          rate: 2.5,
+          tenure: 0,
+          date: '2026-09-15',
+          docs: 'Home Document Original, Driving License',
+          photo: '',
+          signedFile: null
+        }
+      ],
+      receipts: [
+        { id: 201, memberId: 101, loanKind: 'EMI', recKind: 'EMI வரவு', payMode: 'UPI மூலம்', bankId: 301, amount: 10333, date: '2026-11-05', note: '1st EMI Receipt' },
+        { id: 202, memberId: 101, loanKind: 'EMI', recKind: 'EMI வரவு', payMode: 'கேஷ் கையில் வாங்கியது', bankId: 302, amount: 10333, date: '2026-12-05', note: '2nd EMI Receipt' },
+        { id: 203, memberId: 102, loanKind: 'INTEREST', recKind: 'Interest வரவு', payMode: 'பேங்க் மூலம்', bankId: 301, amount: 5000, date: '2026-10-15', note: 'Oct Monthly Interest' },
+        { id: 204, memberId: 102, loanKind: 'INTEREST', recKind: 'Interest வரவு', payMode: 'UPI மூலம்', bankId: 301, amount: 5000, date: '2026-11-15', note: 'Nov Monthly Interest' }
+      ],
+      banks: [
+        { id: 301, category: 'Bank Balance', name: 'Indian Bank Current A/c', accNo: 'A/c ****4521 (Namakkal)', balance: 650000 },
+        { id: 302, category: 'Cash in Hand', name: 'Office Cash Drawer', accNo: 'நாமக்கல் தலைமை அலுவலகம்', balance: 185000 },
+        { id: 303, category: 'Fixed Asset', name: 'Office Building & Furniture', accNo: 'Namakkal Branch', balance: 450000 }
+      ],
+      partners: [
+        { id: 401, name: 'கார்த்திகேயன் (Karthikeyan)', phone: '9944556677', address: 'நாமக்கல் டவுன்', deposit: 500000, rate: 1.5, date: '2026-04-01', photo: '' }
+      ],
+      partnerLogs: [
+        { id: 501, partnerId: 401, month: 'November 2026', amount: 7500, mode: 'பேங்க் மூலம்', date: '2026-12-01' }
+      ],
+      ledger: [
+        { id: 601, type: 'Income', title: 'Document & Processing Charges', amount: 14500, date: '2026-11-20' },
+        { id: 602, type: 'Expense', title: 'Office Rent & Staff Salary', amount: 18000, date: '2026-11-30' }
+      ],
+      reminders: [
+        { id: 701, name: 'முருகேசன் (Murugesan)', phone: '9876543210', address: '14, துறையூர் ரோடு, நாமக்கல்', date: '2026-12-15T10:30', note: '3வது EMI தவணை நேரில் & போன் நினைவூட்டல்' }
+      ]
+    }
+  }
+};
+
+let db = JSON.parse(localStorage.getItem(DB_KEY)) || JSON.parse(JSON.stringify(defaultData));
+
+function saveDB() {
+  localStorage.setItem(DB_KEY, JSON.stringify(db));
+  const now = new Date();
+  document.getElementById('saveStatus').textContent = '● Saved ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  renderAll();
+}
+
+function fy() {
+  return db.fys[db.currentFY];
+}
+
+function fmt(n) {
+  return '₹' + Number(n || 0).toLocaleString('en-IN');
+}
+
+function calcMemberStats(m) {
+  const recs = fy().receipts.filter(r => r.memberId === m.id);
+  if (m.loanKind === 'EMI') {
+    const tenure = Math.max(1, Number(m.tenure) || 1);
+    const totalInterest = Math.round(m.principal * (m.rate / 100) * tenure);
+    const totalPayable = Math.round(m.principal + totalInterest);
+    const emi = Math.round(totalPayable / tenure);
+    const paid = recs.reduce((s, r) => s + Number(r.amount), 0);
+    const balance = Math.max(0, totalPayable - paid);
+    return { totalInterest, totalPayable, emi, paid, balance, recs };
+  } else {
+    const monthlyInt = Math.round(m.principal * (m.rate / 100));
+    const intPaid = recs.filter(r => r.recKind !== 'Principal வரவு').reduce((s, r) => s + Number(r.amount), 0);
+    const prinPaid = recs.filter(r => r.recKind === 'Principal வரவு').reduce((s, r) => s + Number(r.amount), 0);
+    const prinBalance = Math.max(0, Number(m.principal) - prinPaid);
+    return { monthlyInt, intPaid, prinPaid, prinBalance, recs };
+  }
+}
+
+/* ==================== NAVIGATION & DIRECT FOCUS ==================== */
+function switchTab(tabKey) {
+  ['dashboard', 'emi', 'interest', 'banksPartners', 'ledger', 'crm', 'agreement'].forEach(k => {
+    document.getElementById('tab-' + k).classList.add('hidden');
+  });
+  document.getElementById('tab-' + tabKey).classList.remove('hidden');
+  document.querySelectorAll('#mainNav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tabKey);
+  });
+  if (tabKey === 'agreement') renderAgreementSection();
+}
+
+function goAndFocus(tabKey, inputId) {
+  switchTab(tabKey);
+  setTimeout(() => {
+    const el = document.getElementById(inputId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.focus();
+    }
+  }, 60);
+}
+
+/* ==================== FY MANAGEMENT ==================== */
+function renderFY() {
+  const sel = document.getElementById('fySelect');
+  sel.innerHTML = Object.keys(db.fys).map(k => `<option value="${k}" ${k === db.currentFY ? 'selected' : ''}>${k}</option>`).join('');
+  document.getElementById('dashFyLabel').textContent = db.currentFY;
+}
+
+function switchFY(k) {
+  db.currentFY = k;
+  saveDB();
+}
+
+function rolloverFY() {
+  const next = prompt('புதிய நிதியாண்டு பெயரை உள்ளிடவும் (எ.கா. FY 2027-28):', 'FY 2027-28');
+  if (!next) return;
+  if (db.fys[next]) return alert('இந்த நிதியாண்டு ஏற்கனவே உள்ளது!');
+  const prev = fy();
+  const activeMembers = prev.members.filter(m => {
+    const st = calcMemberStats(m);
+    return m.loanKind === 'EMI' ? st.balance > 0 : st.prinBalance > 0;
+  }).map(m => JSON.parse(JSON.stringify(m)));
+
+  db.fys[next] = {
+    members: activeMembers,
+    receipts: [],
+    banks: JSON.parse(JSON.stringify(prev.banks)),
+    partners: JSON.parse(JSON.stringify(prev.partners)),
+    partnerLogs: [],
+    ledger: prev.ledger.filter(l => l.type === 'Liability').map(l => JSON.parse(JSON.stringify(l))),
+    reminders: JSON.parse(JSON.stringify(prev.reminders))
+  };
+  db.currentFY = next;
+  saveDB();
+  alert(`${next} வெற்றிகரமாகத் தொடங்கப்பட்டது!`);
+}
+
+/* ==================== 2-STEP CLEAR SAMPLE DATA ==================== */
+function handleClearSample() {
+  const btn = document.getElementById('clearSampleBtn');
+  if (clearStep === 0) {
+    clearStep = 1;
+    btn.textContent = '⚠️ உறுதிப்படுத்த மீண்டும் அழுத்தவும் (Confirm)';
+    clearTimer = setTimeout(() => {
+      clearStep = 0;
+      btn.textContent = '🗑️ Clear Sample';
+    }, 4500);
+  } else {
+    clearTimeout(clearTimer);
+    clearStep = 0;
+    btn.textContent = '🗑️ Clear Sample';
+    db.fys[db.currentFY] = {
+      members: [],
+      receipts: [],
+      banks: [
+        { id: Date.now() + 1, category: 'Cash in Hand', name: 'Office Cash Drawer', accNo: 'நாமக்கல் அலுவலகம்', balance: 0 }
+      ],
+      partners: [],
+      partnerLogs: [],
+      ledger: [],
+      reminders: []
+    };
+    saveDB();
+    alert('அனைத்து மாதிரித் தரவுகளும் அழிக்கப்பட்டு, புதிய கணக்கு தொடங்கத் தயாராக உள்ளது!');
+  }
+}
+
+/* ==================== PHOTO COMPRESSION HELPER ==================== */
+function handlePhotoUpload(event, hiddenId, previewId) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const maxDim = 220;
+      const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+      document.getElementById(hiddenId).value = dataUrl;
+      const prev = document.getElementById(previewId);
+      prev.src = dataUrl;
+      prev.classList.remove('hidden');
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearPhoto(hiddenId, previewId, inputId) {
+  document.getElementById(hiddenId).value = '';
+  const prev = document.getElementById(previewId);
+  prev.src = '';
+  prev.classList.add('hidden');
+  if (inputId) document.getElementById(inputId).value = '';
+}
+
+function setPayMode(hiddenId, value, btn) {
+  document.getElementById(hiddenId).value = value;
+  btn.parentElement.querySelectorAll('.mode-pill').forEach(p => p.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+/* ==================== DASHBOARD RENDER ==================== */
+function renderDashboard() {
+  const d = fy();
+  const emiMembers = d.members.filter(m => m.loanKind === 'EMI');
+  const intMembers = d.members.filter(m => m.loanKind === 'INTEREST');
+
+  const totalBankCash = d.banks.filter(b => b.category !== 'Fixed Asset').reduce((s, b) => s + Number(b.balance), 0);
+  const totalFixedAssets = d.banks.filter(b => b.category === 'Fixed Asset').reduce((s, b) => s + Number(b.balance), 0);
+  const totalPartnerDeposit = d.partners.reduce((s, p) => s + Number(p.deposit), 0);
+  const totalPartnerMonthlyInt = d.partners.reduce((s, p) => s + Math.round(p.deposit * (p.rate / 100)), 0);
+
+  const emiPrincipalTotal = emiMembers.reduce((s, m) => s + Number(m.principal), 0);
+  const emiBalanceTotal = emiMembers.reduce((s, m) => s + calcMemberStats(m).balance, 0);
+
+  const intPrincipalActive = intMembers.reduce((s, m) => s + calcMemberStats(m).prinBalance, 0);
+  const intMonthlyExpected = intMembers.reduce((s, m) => s + (calcMemberStats(m).prinBalance > 0 ? calcMemberStats(m).monthlyInt : 0), 0);
+
+  const recIncome = d.receipts.reduce((s, r) => s + Number(r.amount), 0);
+  const otherIncome = d.ledger.filter(l => l.type === 'Income').reduce((s, l) => s + Number(l.amount), 0);
+  const totalExpense = d.ledger.filter(l => l.type === 'Expense').reduce((s, l) => s + Number(l.amount), 0);
+  const partnerIntPaid = d.partnerLogs.reduce((s, l) => s + Number(l.amount), 0);
+  const netCashflow = (recIncome + otherIncome) - (totalExpense + partnerIntPaid);
+
+  document.getElementById('dashKpiGrid').innerHTML = `
+    <div class="kpi-3d theme-sky" onclick="goAndFocus('emi','emiName')">
+      <div class="kpi-top"><span class="kpi-title">மொத்த நபர்கள் (Total Members)</span><span class="quick-chip">+ சேர்</span></div>
+      <div class="kpi-val">${d.members.length} நபர்கள்</div>
+      <div class="kpi-sub">EMI: ${emiMembers.length} | வட்டி மட்டும்: ${intMembers.length}</div>
+    </div>
+
+    <div class="kpi-3d theme-mint" onclick="goAndFocus('banksPartners','bankName')">
+      <div class="kpi-top"><span class="kpi-title">பேங்க் & கேஷ் இருப்பு</span><span class="quick-chip">+ பேங்க்</span></div>
+      <div class="kpi-val">${fmt(totalBankCash)}</div>
+      <div class="kpi-sub">நிரந்தர சொத்து (Assets): ${fmt(totalFixedAssets)}</div>
+    </div>
+
+    <div class="kpi-3d theme-lavender" onclick="goAndFocus('banksPartners','partnerName')">
+      <div class="kpi-top"><span class="kpi-title">பார்ட்னர்ஷிப் கேஷ் இருப்பு</span><span class="quick-chip">+ பார்ட்னர்</span></div>
+      <div class="kpi-val">${fmt(totalPartnerDeposit)}</div>
+      <div class="kpi-sub">${d.partners.length} பார்ட்னர்கள் • மாத வட்டி: ${fmt(totalPartnerMonthlyInt)}</div>
+    </div>
+
+    <div class="kpi-3d theme-amber" onclick="goAndFocus('interest','intName')">
+      <div class="kpi-top"><span class="kpi-title">வட்டி மட்டும் அசல் (Active)</span><span class="quick-chip">+ வட்டி நபர்</span></div>
+      <div class="kpi-val">${fmt(intPrincipalActive)}</div>
+      <div class="kpi-sub">மாதாந்திர எதிர்பார்க்கும் வட்டி: ${fmt(intMonthlyExpected)}</div>
+    </div>
+
+    <div class="kpi-3d theme-teal" onclick="switchTab('emi')">
+      <div class="kpi-top"><span class="kpi-title">EMI வசூல் பாக்கி (Balance)</span><span class="quick-chip">வசூல் →</span></div>
+      <div class="kpi-val">${fmt(emiBalanceTotal)}</div>
+      <div class="kpi-sub">வழங்கிய EMI அசல்: ${fmt(emiPrincipalTotal)}</div>
+    </div>
+
+    <div class="kpi-3d theme-rose" onclick="goAndFocus('ledger','ledTitle')">
+      <div class="kpi-top"><span class="kpi-title">மொத்த வரவு & பணப்புழக்கம்</span><span class="quick-chip">+ வரவு/செலவு</span></div>
+      <div class="kpi-val">${fmt(recIncome + otherIncome)}</div>
+      <div class="kpi-sub">செலவு: ${fmt(totalExpense + partnerIntPaid)} | நிகர: ${fmt(netCashflow)}</div>
+    </div>
+  `;
+
+  document.getElementById('dashBankList').innerHTML = d.banks.map(b => `
+    <div onclick="goAndFocus('banksPartners','bankName')" style="display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-bottom:1px solid #e2e8f0;cursor:pointer;">
+      <div><strong>${b.name}</strong> <span class="badge b-green">${b.category}</span><br><small style="color:#64748b;">${b.accNo || ''}</small></div>
+      <strong style="color:#065f46;font-size:15px;">${fmt(b.balance)}</strong>
+    </div>
+  `).join('') || '<p style="color:#64748b;">வங்கி விவரங்கள் இல்லை — "+ பேங்க் / கேஷ் சேர்" அழுத்தவும்.</p>';
+
+  document.getElementById('dashPartnerList').innerHTML = d.partners.map(p => {
+    const mInt = Math.round(p.deposit * (p.rate / 100));
+    return `
+      <div onclick="goAndFocus('banksPartners','partnerName')" style="display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-bottom:1px solid #e2e8f0;cursor:pointer;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          ${p.photo ? `<img src="${p.photo}" class="avatar-thumb" />` : `<div class="avatar-thumb" style="display:flex;align-items:center;justify-content:center;font-weight:800;">🤝</div>`}
+          <div><strong>${p.name}</strong><br><small style="color:#64748b;">${p.address} • வட்டி ${p.rate}% (${fmt(mInt)}/மாதம்)</small></div>
+        </div>
+        <strong style="color:#3730a3;font-size:15px;">${fmt(p.deposit)}</strong>
+      </div>
+    `;
+  }).join('') || '<p style="color:#64748b;">பார்ட்னர் விவரங்கள் இல்லை — "+ பார்ட்னர் சேர்" அழுத்தவும்.</p>';
+
+  document.getElementById('dashPrincipalOverview').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">
+      <div onclick="switchTab('emi')" style="padding:12px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;cursor:pointer;">
+        <small style="color:#1e40af;font-weight:700;">EMI கடன் அசல் (Principal)</small>
+        <div style="font-size:19px;font-weight:900;color:#1e3a8a;margin-top:4px;">${fmt(emiPrincipalTotal)}</div>
+      </div>
+      <div onclick="switchTab('interest')" style="padding:12px;border-radius:12px;background:#fffbeb;border:1px solid #fde68a;cursor:pointer;">
+        <small style="color:#92400e;font-weight:700;">வட்டி மட்டும் அசல் (Principal)</small>
+        <div style="font-size:19px;font-weight:900;color:#78350f;margin-top:4px;">${fmt(intPrincipalActive)}</div>
+      </div>
+      <div onclick="switchTab('banksPartners')" style="padding:12px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe;cursor:pointer;">
+        <small style="color:#3730a3;font-weight:700;">பார்ட்னர் மூலதனம் (Partner Capital)</small>
+        <div style="font-size:19px;font-weight:900;color:#312e81;margin-top:4px;">${fmt(totalPartnerDeposit)}</div>
+      </div>
+      <div onclick="switchTab('banksPartners')" style="padding:12px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;cursor:pointer;">
+        <small style="color:#065f46;font-weight:700;">மொத்த ரொக்கம் & வங்கி இருப்பு</small>
+        <div style="font-size:19px;font-weight:900;color:#064e3b;margin-top:4px;">${fmt(totalBankCash)}</div>
+      </div>
+    </div>
+  `;
+}
+
+/* ==================== EMI SECTION ==================== */
+function updateEmiPreview() {
+  const p = Number(document.getElementById('emiPrincipal').value) || 0;
+  const r = Number(document.getElementById('emiRate').value) || 0;
+  const t = Number(document.getElementById('emiTenure').value) || 0;
+  if (p > 0 && t > 0) {
+    const totInt = Math.round(p * (r / 100) * t);
+    const tot = p + totInt;
+    const emi = Math.round(tot / t);
+    document.getElementById('emiCalcBanner').innerHTML = `மாத EMI: <strong>${fmt(emi)}</strong> | மொத்த வட்டி: <strong>${fmt(totInt)}</strong> | மொத்த திருப்பிச் செலுத்த வேண்டியது: <strong>${fmt(tot)}</strong>`;
+  }
+}
+
+function saveEmiMember(e) {
+  e.preventDefault();
+  const editId = Number(document.getElementById('emiEditId').value);
+  const obj = {
+    id: editId || Date.now(),
+    loanKind: 'EMI',
+    name: document.getElementById('emiName').value.trim(),
+    phone: document.getElementById('emiPhone').value.trim(),
+    address: document.getElementById('emiAddress').value.trim(),
+    principal: Number(document.getElementById('emiPrincipal').value),
+    rate: Number(document.getElementById('emiRate').value),
+    tenure: Math.max(1, Number(document.getElementById('emiTenure').value)),
+    date: document.getElementById('emiDate').value || new Date().toISOString().slice(0, 10),
+    docs: document.getElementById('emiDocs').value.trim(),
+    photo: document.getElementById('emiPhotoData').value,
+    signedFile: editId ? (fy().members.find(x => x.id === editId)?.signedFile || null) : null
+  };
+  if (editId) {
+    const idx = fy().members.findIndex(x => x.id === editId);
+    if (idx > -1) fy().members[idx] = obj;
+  } else {
+    fy().members.push(obj);
+  }
+  resetEmiForm();
+  saveDB();
+}
+
+function editEmiMember(id, e) {
+  if (e) e.stopPropagation();
+  const m = fy().members.find(x => x.id === id);
+  if (!m) return;
+  document.getElementById('emiEditId').value = m.id;
+  document.getElementById('emiName').value = m.name;
+  document.getElementById('emiPhone').value = m.phone;
+  document.getElementById('emiAddress').value = m.address;
+  document.getElementById('emiPrincipal').value = m.principal;
+  document.getElementById('emiRate').value = m.rate;
+  document.getElementById('emiTenure').value = m.tenure;
+  document.getElementById('emiDate').value = m.date;
+  document.getElementById('emiDocs').value = m.docs || '';
+  document.getElementById('emiPhotoData').value = m.photo || '';
+  const prev = document.getElementById('emiPhotoPreview');
+  if (m.photo) { prev.src = m.photo; prev.classList.remove('hidden'); } else { prev.classList.add('hidden'); }
+  updateEmiPreview();
+  document.getElementById('emiName').focus();
+}
+
+function resetEmiForm() {
+  document.getElementById('emiForm').reset();
+  document.getElementById('emiEditId').value = '';
+  clearPhoto('emiPhotoData', 'emiPhotoPreview', 'emiPhotoInput');
+}
+
+function fillSuggestedEmi() {
+  const id = Number(document.getElementById('emiRecMember').value);
+  const m = fy().members.find(x => x.id === id);
+  if (m) document.getElementById('emiRecAmount').value = calcMemberStats(m).emi;
+}
+
+function saveEmiReceipt(e) {
+  e.preventDefault();
+  const editId = Number(document.getElementById('emiRecEditId').value);
+  const memberId = Number(document.getElementById('emiRecMember').value);
+  const amount = Number(document.getElementById('emiRecAmount').value);
+  const bankId = Number(document.getElementById('emiRecBank').value) || null;
+  const payMode = document.getElementById('emiRecPayMode').value;
+  const date = document.getElementById('emiRecDate').value;
+  const note = document.getElementById('emiRecNote').value.trim();
+
+  if (editId) {
+    const old = fy().receipts.find(r => r.id === editId);
+    if (old && old.bankId) {
+      const ob = fy().banks.find(b => b.id === old.bankId);
+      if (ob) ob.balance -= Number(old.amount);
+    }
+    Object.assign(old, { memberId, amount, bankId, payMode, date, note });
+  } else {
+    fy().receipts.push({ id: Date.now(), memberId, loanKind: 'EMI', recKind: 'EMI வரவு', payMode, bankId, amount, date, note });
+  }
+  if (bankId) {
+    const nb = fy().banks.find(b => b.id === bankId);
+    if (nb) nb.balance += amount;
+  }
+  document.getElementById('emiRecEditId').value = '';
+  document.getElementById('emiRecNote').value = '';
+  saveDB();
+}
+
+function renderEmiSection() {
+  const q = (document.getElementById('emiSearch').value || '').toLowerCase();
+  const list = fy().members.filter(m => m.loanKind === 'EMI' && (m.name.toLowerCase().includes(q) || m.phone.includes(q)));
+
+  document.getElementById('emiTableBody').innerHTML = list.map(m => {
+    const st = calcMemberStats(m);
+    return `
+      <tr class="clickable-row" onclick="openA4Statement(${m.id})">
+        <td>
+          <div style="display:flex;align-items:center;gap:10px;">
+            ${m.photo ? `<img src="${m.photo}" class="avatar-thumb" />` : `<div class="avatar-thumb" style="display:flex;align-items:center;justify-content:center;font-weight:800;">👤</div>`}
+            <div><strong>${m.name}</strong><br><small style="color:#64748b;">${m.phone} • ${m.address}</small></div>
+          </div>
+        </td>
+        <td><strong>${fmt(m.principal)}</strong></td>
+        <td>${m.rate}% • ${m.tenure} மாதங்கள்</td>
+        <td><span class="badge b-blue">${fmt(st.emi)}</span></td>
+        <td style="color:#059669;font-weight:800;">${fmt(st.paid)}</td>
+        <td style="color:#dc2626;font-weight:800;">${fmt(st.balance)}</td>
+        <td class="no-print" style="white-space:nowrap;">
+          <button class="btn-3d btn-soft" onclick="openA4Statement(${m.id});event.stopPropagation();">📄 A4</button>
+          <button class="btn-3d btn-gold" onclick="editEmiMember(${m.id}, event)">✏️ திருத்தம்</button>
+          <button class="btn-3d btn-rose" onclick="deleteMember(${m.id}, event)">🗑️ நீக்கு</button>
+        </td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="7">EMI கடன் பதிவுகள் இல்லை</td></tr>';
+
+  const recs = fy().receipts.filter(r => r.loanKind === 'EMI');
+  document.getElementById('emiReceiptBody').innerHTML = recs.map(r => {
+    const m = fy().members.find(x => x.id === r.memberId);
+    const b = fy().banks.find(x => x.id === r.bankId);
+    return `
+      <tr>
+        <td>${r.date}</td>
+        <td><strong>${m ? m.name : 'Deleted Member'}</strong></td>
+        <td><span class="badge b-green">${r.payMode}</span></td>
+        <td>${b ? b.name : '-'}</td>
+        <td style="font-weight:800;color:#065f46;">${fmt(r.amount)}</td>
+        <td>${r.note || ''}</td>
+        <td class="no-print">
+          <button class="btn-3d btn-rose" onclick="deleteReceipt(${r.id})">🗑️ நீக்கு</button>
+        </td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="7">EMI வரவு ரசீதுகள் இல்லை</td></tr>';
+}
+
+/* ==================== INTEREST-ONLY SECTION ==================== */
+function updateIntPreview() {
+  const p = Number(document.getElementById('intPrincipal').value) || 0;
+  const r = Number(document.getElementById('intRate').value) || 0;
+  if (p > 0) {
+    const mInt = Math.round(p * (r / 100));
+    document.getElementById('intCalcBanner').innerHTML = `மாதாந்திர வட்டி மட்டும்: <strong>${fmt(mInt)}</strong> (அசல் ${fmt(p)} அப்படியே இருக்கும்)`;
+  }
+}
+
+function saveIntMember(e) {
+  e.preventDefault();
+  const editId = Number(document.getElementById('intEditId').value);
+  const obj = {
+    id: editId || Date.now(),
+    loanKind: 'INTEREST',
+    name: document.getElementById('intName').value.trim(),
+    phone: document.getElementById('intPhone').value.trim(),
+    address: document.getElementById('intAddress').value.trim(),
+    principal: Number(document.getElementById('intPrincipal').value),
+    rate: Number(document.getElementById('intRate').value),
+    tenure: 0,
+    date: document.getElementById('intDate').value || new Date().toISOString().slice(0, 10),
+    docs: document.getElementById('intDocs').value.trim(),
+    photo: document.getElementById('intPhotoData').value,
+    signedFile: editId ? (fy().members.find(x => x.id === editId)?.signedFile || null) : null
+  };
+  if (editId) {
+    const idx = fy().members.findIndex(x => x.id === editId);
+    if (idx > -1) fy().members[idx] = obj;
+  } else {
+    fy().members.push(obj);
+  }
+  resetIntForm();
+  saveDB();
+}
+
+function editIntMember(id, e) {
+  if (e) e.stopPropagation();
+  const m = fy().members.find(x => x.id === id);
+  if (!m) return;
+  document.getElementById('intEditId').value = m.id;
+  document.getElementById('intName').value = m.name;
+  document.getElementById('intPhone').value = m.phone;
+  document.getElementById('intAddress').value = m.address;
+  document.getElementById('intPrincipal').value = m.principal;
+  document.getElementById('intRate').value = m.rate;
+  document.getElementById('intDate').value = m.date;
+  document.getElementById('intDocs').value = m.docs || '';
+  document.getElementById('intPhotoData').value = m.photo || '';
+  const prev = document.getElementById('intPhotoPreview');
+  if (m.photo) { prev.src = m.photo; prev.classList.remove('hidden'); } else { prev.classList.add('hidden'); }
+  updateIntPreview();
+  document.getElementById('intName').focus();
+}
+
+function resetIntForm() {
+  document.getElementById('intForm').reset();
+  document.getElementById('intEditId').value = '';
+  document.getElementById('intTenure').value = '0 (வட்டி மட்டும்)';
+  clearPhoto('intPhotoData', 'intPhotoPreview', 'intPhotoInput');
+}
+
+function fillSuggestedInt() {
+  const id = Number(document.getElementById('intRecMember').value);
+  const m = fy().members.find(x => x.id === id);
+  if (m) document.getElementById('intRecAmount').value = calcMemberStats(m).monthlyInt;
+}
+
+function saveIntReceipt(e) {
+  e.preventDefault();
+  const memberId = Number(document.getElementById('intRecMember').value);
+  const recKind = document.getElementById('intRecKind').value;
+  const payMode = document.getElementById('intRecPayMode').value;
+  const amount = Number(document.getElementById('intRecAmount').value);
+  const bankId = Number(document.getElementById('intRecBank').value) || null;
+  const date = document.getElementById('intRecDate').value;
+  const note = document.getElementById('intRecNote').value.trim();
+
+  fy().receipts.push({ id: Date.now(), memberId, loanKind: 'INTEREST', recKind, payMode, bankId, amount, date, note });
+  if (bankId) {
+    const nb = fy().banks.find(b => b.id === bankId);
+    if (nb) nb.balance += amount;
+  }
+  document.getElementById('intRecNote').value = '';
+  saveDB();
+}
+
+function renderInterestSection() {
+  const q = (document.getElementById('intSearch').value || '').toLowerCase();
+  const list = fy().members.filter(m => m.loanKind === 'INTEREST' && (m.name.toLowerCase().includes(q) || m.phone.includes(q)));
+
+  document.getElementById('intTableBody').innerHTML = list.map(m => {
+    const st = calcMemberStats(m);
+    const closed = st.prinBalance === 0;
+    return `
+      <tr class="clickable-row" onclick="openA4Statement(${m.id})">
+        <td>
+          <div style="display:flex;align-items:center;gap:10px;">
+            ${m.photo ? `<img src="${m.photo}" class="avatar-thumb" />` : `<div class="avatar-thumb" style="display:flex;align-items:center;justify-content:center;font-weight:800;">👤</div>`}
+            <div><strong>${m.name}</strong><br><small style="color:#64748b;">${m.phone} • ${m.address}</small></div>
+          </div>
+        </td>
+        <td><strong>${fmt(m.principal)}</strong></td>
+        <td>${m.rate}% • <strong>${fmt(st.monthlyInt)}/மாதம்</strong></td>
+        <td style="color:#059669;font-weight:800;">${fmt(st.intPaid)}</td>
+        <td style="color:${closed ? '#059669' : '#dc2626'};font-weight:900;">${fmt(st.prinBalance)}</td>
+        <td>${closed ? '<span class="badge b-green">✅ அசல் முடிந்தது</span>' : '<span class="badge b-amber">வட்டி ஓடுகிறது (0 மாதங்கள்)</span>'}</td>
+        <td class="no-print" style="white-space:nowrap;">
+          <button class="btn-3d btn-soft" onclick="openA4Statement(${m.id});event.stopPropagation();">📄 A4</button>
+          <button class="btn-3d btn-gold" onclick="editIntMember(${m.id}, event)">✏️ திருத்தம்</button>
+          <button class="btn-3d btn-rose" onclick="deleteMember(${m.id}, event)">🗑️ நீக்கு</button>
+        </td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="7">வட்டி மட்டும் கடன் பதிவுகள் இல்லை</td></tr>';
+
+  const recs = fy().receipts.filter(r => r.loanKind === 'INTEREST');
+  document.getElementById('intReceiptBody').innerHTML = recs.map(r => {
+    const m = fy().members.find(x => x.id === r.memberId);
+    return `
+      <tr>
+        <td>${r.date}</td>
+        <td><strong>${m ? m.name : 'Deleted'}</strong></td>
+        <td><span class="badge ${r.recKind === 'Principal வரவு' ? 'b-blue' : 'b-amber'}">${r.recKind}</span></td>
+        <td><span class="badge b-green">${r.payMode}</span></td>
+        <td style="font-weight:800;">${fmt(r.amount)}</td>
+        <td>${r.note || ''}</td>
+        <td class="no-print"><button class="btn-3d btn-rose" onclick="deleteReceipt(${r.id})">🗑️ நீக்கு</button></td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="7">வட்டி வரவு ரசீதுகள் இல்லை</td></tr>';
+}
+
+function deleteMember(id, e) {
+  if (e) e.stopPropagation();
+  if (!confirm('இந்த நபரை நீக்க வேண்டுமா?')) return;
+  fy().members = fy().members.filter(m => m.id !== id);
+  saveDB();
+}
+
+function deleteReceipt(id) {
+  if (!confirm('இந்த வரவு ரசீதை நீக்க வேண்டுமா?')) return;
+  const r = fy().receipts.find(x => x.id === id);
+  if (r && r.bankId) {
+    const b = fy().banks.find(x => x.id === r.bankId);
+    if (b) b.balance -= Number(r.amount);
+  }
+  fy().receipts = fy().receipts.filter(x => x.id !== id);
+  saveDB();
+}
+
+/* ==================== BANKS, PARTNERS & ASSETS ==================== */
+function saveBankAsset(e) {
+  e.preventDefault();
+  const editId = Number(document.getElementById('bankEditId').value);
+  const obj = {
+    id: editId || Date.now(),
+    category: document.getElementById('bankCategory').value,
+    name: document.getElementById('bankName').value.trim(),
+    accNo: document.getElementById('bankAccNo').value.trim(),
+    balance: Number(document.getElementById('bankBalance').value)
+  };
+  if (editId) {
+    const idx = fy().banks.findIndex(x => x.id === editId);
+    if (idx > -1) fy().banks[idx] = obj;
+  } else {
+    fy().banks.push(obj);
+  }
+  resetBankForm();
+  saveDB();
+}
+
+function editBankAsset(id) {
+  const b = fy().banks.find(x => x.id === id);
+  if (!b) return;
+  document.getElementById('bankEditId').value = b.id;
+  document.getElementById('bankCategory').value = b.category;
+  document.getElementById('bankName').value = b.name;
+  document.getElementById('bankAccNo').value = b.accNo || '';
+  document.getElementById('bankBalance').value = b.balance;
+  document.getElementById('bankName').focus();
+}
+
+function deleteBankAsset(id) {
+  if (!confirm('இந்த வங்கி / அசட் பதிவை நீக்க வேண்டுமா?')) return;
+  fy().banks = fy().banks.filter(b => b.id !== id);
+  saveDB();
+}
+
+function resetBankForm() {
+  document.getElementById('bankEditId').value = '';
+  document.getElementById('bankName').value = '';
+  document.getElementById('bankAccNo').value = '';
+  document.getElementById('bankBalance').value = '';
+}
+
+function savePartner(e) {
+  e.preventDefault();
+  const editId = Number(document.getElementById('partnerEditId').value);
+  const obj = {
+    id: editId || Date.now(),
+    name: document.getElementById('partnerName').value.trim(),
+    phone: document.getElementById('partnerPhone').value.trim(),
+    address: document.getElementById('partnerAddress').value.trim(),
+    deposit: Number(document.getElementById('partnerDeposit').value),
+    rate: Number(document.getElementById('partnerRate').value),
+    date: document.getElementById('partnerDate').value || new Date().toISOString().slice(0, 10),
+    photo: document.getElementById('partnerPhotoData').value
+  };
+  if (editId) {
+    const idx = fy().partners.findIndex(x => x.id === editId);
+    if (idx > -1) fy().partners[idx] = obj;
+  } else {
+    fy().partners.push(obj);
+  }
+  resetPartnerForm();
+  saveDB();
+}
+
+function editPartner(id) {
+  const p = fy().partners.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('partnerEditId').value = p.id;
+  document.getElementById('partnerName').value = p.name;
+  document.getElementById('partnerPhone').value = p.phone;
+  document.getElementById('partnerAddress').value = p.address;
+  document.getElementById('partnerDeposit').value = p.deposit;
+  document.getElementById('partnerRate').value = p.rate;
+  document.getElementById('partnerDate').value = p.date;
+  document.getElementById('partnerPhotoData').value = p.photo || '';
+  const prev = document.getElementById('partnerPhotoPreview');
+  if (p.photo) { prev.src = p.photo; prev.classList.remove('hidden'); } else { prev.classList.add('hidden'); }
+  document.getElementById('partnerName').focus();
+}
+
+function deletePartner(id) {
+  if (!confirm('இந்த பார்ட்னர் பதிவை நீக்க வேண்டுமா?')) return;
+  fy().partners = fy().partners.filter(p => p.id !== id);
+  saveDB();
+}
+
+function resetPartnerForm() {
+  document.getElementById('partnerEditId').value = '';
+  document.getElementById('partnerName').value = '';
+  document.getElementById('partnerPhone').value = '';
+  document.getElementById('partnerAddress').value = '';
+  document.getElementById('partnerDeposit').value = '';
+  document.getElementById('partnerRate').value = '';
+  clearPhoto('partnerPhotoData', 'partnerPhotoPreview', 'partnerPhotoInput');
+}
+
+function fillSuggestedPartnerInt() {
+  const id = Number(document.getElementById('pLogPartner').value);
+  const p = fy().partners.find(x => x.id === id);
+  if (p) document.getElementById('pLogAmount').value = Math.round(p.deposit * (p.rate / 100));
+}
+
+function savePartnerInterestLog(e) {
+  e.preventDefault();
+  const editId = Number(document.getElementById('pLogEditId').value);
+  const obj = {
+    id: editId || Date.now(),
+    partnerId: Number(document.getElementById('pLogPartner').value),
+    month: document.getElementById('pLogMonth').value.trim(),
+    amount: Number(document.getElementById('pLogAmount').value),
+    mode: document.getElementById('pLogMode').value,
+    date: document.getElementById('pLogDate').value
+  };
+  if (editId) {
+    const idx = fy().partnerLogs.findIndex(x => x.id === editId);
+    if (idx > -1) fy().partnerLogs[idx] = obj;
+  } else {
+    fy().partnerLogs.push(obj);
+  }
+  document.getElementById('pLogEditId').value = '';
+  document.getElementById('pLogMonth').value = '';
+  saveDB();
+}
+
+function deletePartnerLog(id) {
+  if (!confirm('இந்த பார்ட்னர் வட்டி பதிவை நீக்க வேண்டுமா?')) return;
+  fy().partnerLogs = fy().partnerLogs.filter(x => x.id !== id);
+  saveDB();
+}
+
+function renderBanksAndPartners() {
+  document.getElementById('bankTableBody').innerHTML = fy().banks.map(b => `
+    <tr>
+      <td><span class="badge b-green">${b.category}</span><br><strong>${b.name}</strong></td>
+      <td>${b.accNo || '-'}</td>
+      <td style="font-weight:800;color:#065f46;">${fmt(b.balance)}</td>
+      <td class="no-print" style="white-space:nowrap;">
+        <button class="btn-3d btn-gold" onclick="editBankAsset(${b.id})">✏️ திருத்தம்</button>
+        <button class="btn-3d btn-rose" onclick="deleteBankAsset(${b.id})">🗑️ நீக்கு</button>
+      </td>
+    </tr>
+  `).join('');
+
+  document.getElementById('partnerTableBody').innerHTML = fy().partners.map(p => {
+    const mInt = Math.round(p.deposit * (p.rate / 100));
+    const paidInt = fy().partnerLogs.filter(l => l.partnerId === p.id).reduce((s, l) => s + Number(l.amount), 0);
+    return `
+      <tr>
+        <td>
+          <div style="display:flex;align-items:center;gap:8px;">
+            ${p.photo ? `<img src="${p.photo}" class="avatar-thumb" />` : `<div class="avatar-thumb" style="display:flex;align-items:center;justify-content:center;font-weight:800;">🤝</div>`}
+            <div><strong>${p.name}</strong><br><small style="color:#64748b;">${p.phone} • ${p.address}</small></div>
+          </div>
+        </td>
+        <td style="font-weight:800;color:#3730a3;">${fmt(p.deposit)}</td>
+        <td>${p.rate}% (${fmt(mInt)}/மாதம்)</td>
+        <td style="font-weight:800;color:#059669;">${fmt(paidInt)}</td>
+        <td class="no-print" style="white-space:nowrap;">
+          <button class="btn-3d btn-gold" onclick="editPartner(${p.id})">✏️ திருத்தம்</button>
+          <button class="btn-3d btn-rose" onclick="deletePartner(${p.id})">🗑️ நீக்கு</button>
+        </td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="5">பார்ட்னர் விவரங்கள் இல்லை</td></tr>';
+
+  document.getElementById('pLogTableBody').innerHTML = fy().partnerLogs.map(l => {
+    const p = fy().partners.find(x => x.id === l.partnerId);
+    return `
+      <tr>
+        <td>${l.date}</td>
+        <td><strong>${p ? p.name : 'Deleted'}</strong></td>
+        <td>${l.month}</td>
+        <td><span class="badge b-purple">${l.mode}</span></td>
+        <td style="font-weight:800;color:#5b21b6;">${fmt(l.amount)}</td>
+        <td class="no-print"><button class="btn-3d btn-rose" onclick="deletePartnerLog(${l.id})">🗑️ நீக்கு</button></td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="6">பார்ட்னர் வட்டி பதிவுகள் இல்லை</td></tr>';
+}
+
+/* ==================== LEDGER & REMINDERS ==================== */
+function saveLedgerEntry(e) {
+  e.preventDefault();
+  const editId = Number(document.getElementById('ledEditId').value);
+  const obj = {
+    id: editId || Date.now(),
+    type: document.getElementById('ledType').value,
+    title: document.getElementById('ledTitle').value.trim(),
+    amount: Number(document.getElementById('ledAmount').value),
+    date: document.getElementById('ledDate').value
+  };
+  if (editId) {
+    const idx = fy().ledger.findIndex(x => x.id === editId);
+    if (idx > -1) fy().ledger[idx] = obj;
+  } else {
+    fy().ledger.push(obj);
+  }
+  document.getElementById('ledEditId').value = '';
+  document.getElementById('ledTitle').value = '';
+  document.getElementById('ledAmount').value = '';
+  saveDB();
+}
+
+function editLedger(id) {
+  const l = fy().ledger.find(x => x.id === id);
+  if (!l) return;
+  document.getElementById('ledEditId').value = l.id;
+  document.getElementById('ledType').value = l.type;
+  document.getElementById('ledTitle').value = l.title;
+  document.getElementById('ledAmount').value = l.amount;
+  document.getElementById('ledDate').value = l.date;
+  document.getElementById('ledTitle').focus();
+}
+
+function deleteLedger(id) {
+  if (!confirm('நீக்க வேண்டுமா?')) return;
+  fy().ledger = fy().ledger.filter(x => x.id !== id);
+  saveDB();
+}
+
+function renderLedger() {
+  document.getElementById('ledgerTableBody').innerHTML = fy().ledger.map(l => `
+    <tr>
+      <td>${l.date}</td>
+      <td><span class="badge ${l.type === 'Income' ? 'b-green' : l.type === 'Expense' ? 'b-red' : 'b-amber'}">${l.type}</span></td>
+      <td><strong>${l.title}</strong></td>
+      <td style="font-weight:800;">${fmt(l.amount)}</td>
+      <td class="no-print" style="white-space:nowrap;">
+        <button class="btn-3d btn-gold" onclick="editLedger(${l.id})">✏️ திருத்தம்</button>
+        <button class="btn-3d btn-rose" onclick="deleteLedger(${l.id})">🗑️ நீக்கு</button>
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan="5">பதிவுகள் இல்லை</td></tr>';
+}
+
+function saveReminder(e) {
+  e.preventDefault();
+  const editId = Number(document.getElementById('remEditId').value);
+  const obj = {
+    id: editId || Date.now(),
+    name: document.getElementById('remName').value.trim(),
+    phone: document.getElementById('remPhone').value.trim(),
+    address: document.getElementById('remAddress').value.trim(),
+    date: document.getElementById('remDate').value,
+    note: document.getElementById('remNote').value.trim()
+  };
+  if (editId) {
+    const idx = fy().reminders.findIndex(x => x.id === editId);
+    if (idx > -1) fy().reminders[idx] = obj;
+  } else {
+    fy().reminders.push(obj);
+  }
+  document.getElementById('remEditId').value = '';
+  document.getElementById('remName').value = '';
+  document.getElementById('remPhone').value = '';
+  document.getElementById('remAddress').value = '';
+  document.getElementById('remNote').value = '';
+  saveDB();
+}
+
+function editReminder(id) {
+  const r = fy().reminders.find(x => x.id === id);
+  if (!r) return;
+  document.getElementById('remEditId').value = r.id;
+  document.getElementById('remName').value = r.name;
+  document.getElementById('remPhone').value = r.phone;
+  document.getElementById('remAddress').value = r.address;
+  document.getElementById('remDate').value = r.date;
+  document.getElementById('remNote').value = r.note;
+  document.getElementById('remName').focus();
+}
+
+function deleteReminder(id) {
+  if (!confirm('நீக்க வேண்டுமா?')) return;
+  fy().reminders = fy().reminders.filter(x => x.id !== id);
+  saveDB();
+}
+
+function renderReminders() {
+  document.getElementById('remTableBody').innerHTML = fy().reminders.map(r => {
+    const waMsg = encodeURIComponent(`SK FINANCE LIMITED (நாமக்கல்): வணக்கம் ${r.name}, ${r.note}. நன்றி.`);
+    return `
+      <tr>
+        <td><strong>${r.date.replace('T', ' ')}</strong></td>
+        <td><strong>${r.name}</strong><br><small style="color:#64748b;">📍 ${r.address}</small></td>
+        <td>${r.note}</td>
+        <td class="no-print" style="white-space:nowrap;">
+          <a href="tel:${r.phone}" class="btn-3d btn-navy">📞 Call</a>
+          <a href="https://wa.me/91${r.phone}?text=${waMsg}" target="_blank" class="btn-3d btn-emerald">💬 WhatsApp</a>
+          <button class="btn-3d btn-gold" onclick="editReminder(${r.id})">✏️ திருத்தம்</button>
+          <button class="btn-3d btn-rose" onclick="deleteReminder(${r.id})">🗑️ நீக்கு</button>
+        </td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="4">ரிமைண்டர்கள் இல்லை</td></tr>';
+}
+
+/* ==================== INDIVIDUAL BORROWER A4 STATEMENT ==================== */
+function openA4Statement(memberId) {
+  const m = fy().members.find(x => x.id === memberId);
+  if (!m) return;
+  const st = calcMemberStats(m);
+  const recRows = st.recs.map((r, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td>${r.date}</td>
+      <td>${r.recKind}</td>
+      <td>${r.payMode}</td>
+      <td><strong>${fmt(r.amount)}</strong></td>
+    </tr>
+  `).join('') || '<tr><td colspan="5">இதுவரை வரவு பதிவு செய்யப்படவில்லை</td></tr>';
+
+  const summaryRows = m.loanKind === 'EMI'
+    ? `
+      <tr><th>கடன் வகை</th><td>EMI (மாதத் தவணை)</td><th>அசல் தொகை</th><td><strong>${fmt(m.principal)}</strong></td></tr>
+      <tr><th>வட்டி & தவணை</th><td>${m.rate}% / ${m.tenure} மாதங்கள்</td><th>மாத EMI</th><td><strong>${fmt(st.emi)}</strong></td></tr>
+      <tr><th style="background:#d1fae5;">இதுவரை கட்டியது (Paid)</th><td style="font-weight:900;color:#065f46;font-size:15px;">${fmt(st.paid)}</td><th style="background:#fee2e2;">மீதம் பாக்கி (Balance)</th><td style="font-weight:900;color:#991b1b;font-size:15px;">${fmt(st.balance)}</td></tr>
+    `
+    : `
+      <tr><th>கடன் வகை</th><td>வட்டி மட்டும் (0 மாதங்கள்)</td><th>அசல் தொகை</th><td><strong>${fmt(m.principal)}</strong></td></tr>
+      <tr><th>மாத வட்டி %</th><td>${m.rate}% (${fmt(st.monthlyInt)}/மாதம்)</td><th>கட்டிய மொத்த வட்டி</th><td><strong style="color:#065f46;">${fmt(st.intPaid)}</strong></td></tr>
+      <tr><th style="background:#dbeafe;">திரும்பப் பெற்ற அசல்</th><td><strong>${fmt(st.prinPaid)}</strong></td><th style="background:#fee2e2;">மீதமுள்ள அசல் பாக்கி</th><td style="font-weight:900;color:#991b1b;font-size:15px;">${fmt(st.prinBalance)}</td></tr>
+    `;
+
+  document.getElementById('a4ModalBody').innerHTML = `
+    <div class="a4-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #d97706;padding-bottom:12px;margin-bottom:14px;">
+        <div>
+          <h2 style="margin:0;color:#0a1428;">எஸ் கே பைனான்ஸ் லிமிடெட் (SK FINANCE LIMITED)</h2>
+          <div style="font-size:12px;color:#475569;font-weight:700;">நாமக்கல் (Namakkal) • தனிநபர் கடன் & செட்டில்மெண்ட் அறிக்கை (${db.currentFY})</div>
+        </div>
+        ${m.photo ? `<img src="${m.photo}" style="width:72px;height:72px;border-radius:10px;object-fit:cover;border:2px solid #0a1428;" />` : ''}
+      </div>
+
+      <p style="margin:0 0 12px;"><strong>வாடிக்கையாளர் பெயர்:</strong> ${m.name} | <strong>மொபைல்:</strong> ${m.phone}<br><strong>முகவரி:</strong> ${m.address} | <strong>பிணைய ஆவணங்கள்:</strong> ${m.docs || '-'}</p>
+
+      <table>${summaryRows}</table>
+
+      <h4 style="margin:16px 0 8px;">கட்டிய தவணை / வட்டி வரலாறு (Payment Ledger)</h4>
+      <table>
+        <thead><tr><th>#</th><th>தேதி</th><th>வரவு வகை</th><th>பெற்ற முறை</th><th>தொகை</th></tr></thead>
+        <tbody>${recRows}</tbody>
+      </table>
+
+      <div style="display:flex;justify-content:space-between;margin-top:34px;font-size:12.5px;font-weight:700;">
+        <div>வாடிக்கையாளர் கையொப்பம்</div>
+        <div>மேலாளர் கையொப்பம் (SK FINANCE LIMITED)</div>
+      </div>
+
+      <div class="no-print" style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end;">
+        <button class="btn-3d btn-navy" onclick="window.print()">🖨️ A4 Print / Save PDF</button>
+        <button class="btn-3d btn-soft" onclick="document.getElementById('a4Modal').classList.add('hidden')">மூடு (Close)</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('a4Modal').classList.remove('hidden');
+}
+
+/* ==================== AGREEMENT & SIGNED UPLOAD ==================== */
+function renderAgreementSection() {
+  const sel = document.getElementById('agrMemberSelect');
+  const cur = sel.value;
+  sel.innerHTML = fy().members.map(m => `<option value="${m.id}">${m.name} (${m.loanKind} - ${fmt(m.principal)})</option>`).join('');
+  if (cur && fy().members.some(m => String(m.id) === cur)) sel.value = cur;
+  renderAgreementPreview();
+  renderSignedVault();
+}
+
+function renderAgreementPreview() {
+  const id = Number(document.getElementById('agrMemberSelect').value);
+  const m = fy().members.find(x => x.id === id) || { name: '____________________', phone: '__________', address: '____________________', principal: 0, rate: 0, tenure: 0, loanKind: 'EMI', docs: 'Aadhaar, PAN, RC Book', date: new Date().toISOString().slice(0, 10) };
+
+  document.getElementById('agreementPreviewArea').innerHTML = `
+    <div class="a4-sheet" id="printableAgreementDoc">
+      <div style="text-align:center;border-bottom:3px solid #d97706;padding-bottom:10px;margin-bottom:14px;">
+        <h2 style="margin:0;color:#0a1428;">எஸ் கே பைனான்ஸ் லிமிடெட் (SK FINANCE LIMITED)</h2>
+        <div style="font-size:13px;font-weight:700;color:#475569;">நாமக்கல் (Namakkal) • கடன் ஒப்பந்தப் பத்திரம் & விதிமுறைகள் (LOAN AGREEMENT)</div>
+      </div>
+
+      <p><strong>தேதி:</strong> ${m.date} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>கடன் வகை:</strong> ${m.loanKind} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>அசல் தொகை:</strong> ${fmt(m.principal)} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>மாத வட்டி:</strong> ${m.rate}%</p>
+      <p><strong>கடன் பெறுபவர் பெயர்:</strong> ${m.name} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>போன்:</strong> ${m.phone}<br><strong>முகவரி:</strong> ${m.address}</p>
+
+      <h4 style="margin:12px 0 6px;background:#f1f5f9;padding:6px 10px;">1. கட்டாய அசல் ஆவணங்கள் சரிபார்ப்புப் பட்டியல் (Compulsory Original Documents Checklist)</h4>
+      <p style="font-size:13px;">
+        [ ] ஆதார் கார்டு (Aadhaar Card) &nbsp;&nbsp; [ ] பான் கார்டு (PAN Card) &nbsp;&nbsp; [ ] டிரைவிங் லைசென்ஸ் (Driving License Original)<br>
+        [ ] வீட்டுப் பத்திரம் (Home Document Original) &nbsp;&nbsp; [ ] கார் / டூ வீலர் / லாரி / கேரேஜ் அசல் ஆவணங்கள் (RC Book / Garage Original)<br>
+        <strong>இணைக்கப்பட்டுள்ள ஆவணங்கள்:</strong> ${m.docs || '____________________'}
+      </p>
+
+      <h4 style="margin:12px 0 6px;background:#fef3c7;padding:6px 10px;">2. சிறப்பு உறுதிமொழி & குடும்பத்தினர் சம்மத வாக்குமூலம் (Special Undertaking & Disclaimer)</h4>
+      <p style="font-size:13px;font-weight:700;">
+        வாங்கும் கடனை சரியான நேரத்தில், சரியான வட்டி விகிதத்தில் அசலையும் திருப்பிக் கொடுத்துவிட்டு நான் கொடுத்த ஒரிஜினல் டாக்குமெண்ட்டை பெற்றுக்கொள்வேன். அப்படி தவறும் பட்சத்தில் நிர்வாகம் எந்த வகையிலும் பொறுப்பேற்காது. இது சம்பந்தமாக எந்த கோர்ட் வழக்கு கேஸ்களுக்கும் சட்ட ரீதியாக இது செல்லுபடியாகாது என்பதை நான் மன உறுதியோடும், சுய நினைவோடும் எழுதி கொடுக்கின்றேன். நானும் என் மனைவியும் என் குடும்ப உறுப்பினர்களும் இதற்கு முழு மனதுடன் சம்மதிக்கின்றோம்.
+      </p>
+      <p style="font-size:12.5px;font-weight:700;color:#1e293b;">
+        I hereby undertake to repay the principal along with the agreed interest on time and collect back my original documents. In case of default, the management shall not be held responsible in any manner, and this document shall not be contested in any court of law. I, along with my wife and family members, execute this declaration in full consciousness and free will.
+      </p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;font-size:13px;font-weight:700;">
+        <div>1. கடன் பெறுபவர் கையொப்பம் (Borrower): ___________________</div>
+        <div>2. மனைவி / குடும்ப உறுப்பினர் கையொப்பம்: ___________________</div>
+        <div>3. சாட்சி 1 (Witness 1 பெயர் & கையொப்பம்): ___________________</div>
+        <div>4. சாட்சி 2 (Witness 2 பெயர் & கையொப்பம்): ___________________</div>
+      </div>
+      <div style="text-align:right;margin-top:24px;font-weight:800;">நிர்வாகி / மேலாளர், SK FINANCE LIMITED (நாமக்கல்)</div>
+    </div>
+  `;
+}
+
+function downloadAgreementDoc() {
+  const content = document.getElementById('printableAgreementDoc').outerHTML;
+  const fullHtml = `<!DOCTYPE html><html lang="ta"><head><meta charset="UTF-8"><title>SK Finance Loan Agreement</title><style>body{font-family:'Segoe UI',sans-serif;padding:24px;} .a4-sheet{border:2px solid #000;padding:24px;}</style></head><body>${content}</body></html>`;
+  const blob = new Blob([fullHtml], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'SK_FINANCE_Loan_Agreement_A4.html';
+  a.click();
+}
+
+function uploadSignedAgreement(event) {
+  const file = event.target.files[0];
+  const id = Number(document.getElementById('agrMemberSelect').value);
+  const m = fy().members.find(x => x.id === id);
+  if (!file || !m) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    m.signedFile = {
+      name: file.name,
+      type: file.type,
+      date: new Date().toISOString().slice(0, 10),
+      dataUrl: e.target.result
+    };
+    saveDB();
+    renderSignedVault();
+    alert(`${m.name} அவர்களின் கையொப்பமிட்ட ஒப்பந்தம் வெற்றிகரமாக இணைக்கப்பட்டது!`);
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderSignedVault() {
+  const signed = fy().members.filter(m => m.signedFile);
+  document.getElementById('signedVaultBody').innerHTML = signed.map(m => `
+    <tr>
+      <td><strong>${m.name}</strong></td>
+      <td>${m.loanKind} • ${fmt(m.principal)}</td>
+      <td>${m.signedFile.name}</td>
+      <td>${m.signedFile.date}</td>
+      <td><a href="${m.signedFile.dataUrl}" download="${m.signedFile.name}" class="btn-3d btn-emerald">⬇️ டவுன்லோட்</a></td>
+    </tr>
+  `).join('') || '<tr><td colspan="5">இதுவரை கையொப்பமிட்ட ஒப்பந்த நகல்கள் இணைக்கப்படவில்லை</td></tr>';
+}
+
+/* ==================== DROPDOWNS, BACKUP, RESTORE & EXCEL ==================== */
+function populateDropdowns() {
+  const emiOpts = fy().members.filter(m => m.loanKind === 'EMI').map(m => `<option value="${m.id}">${m.name} (EMI: ${fmt(calcMemberStats(m).emi)})</option>`).join('');
+  document.getElementById('emiRecMember').innerHTML = emiOpts || '<option value="">EMI நபர்கள் இல்லை</option>';
+
+  const intOpts = fy().members.filter(m => m.loanKind === 'INTEREST').map(m => `<option value="${m.id}">${m.name} (மாத வட்டி: ${fmt(calcMemberStats(m).monthlyInt)})</option>`).join('');
+  document.getElementById('intRecMember').innerHTML = intOpts || '<option value="">வட்டி நபர்கள் இல்லை</option>';
+
+  const bankOpts = fy().banks.filter(b => b.category !== 'Fixed Asset').map(b => `<option value="${b.id}">${b.name} (${fmt(b.balance)})</option>`).join('');
+  document.getElementById('emiRecBank').innerHTML = bankOpts;
+  document.getElementById('intRecBank').innerHTML = bankOpts;
+
+  const partOpts = fy().partners.map(p => `<option value="${p.id}">${p.name} (வைப்பு: ${fmt(p.deposit)})</option>`).join('');
+  document.getElementById('pLogPartner').innerHTML = partOpts || '<option value="">பார்ட்னர்கள் இல்லை</option>';
+
+  const today = new Date().toISOString().slice(0, 10);
+  ['emiDate', 'emiRecDate', 'intDate', 'intRecDate', 'partnerDate', 'pLogDate', 'ledDate'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && !el.value) el.value = today;
+  });
+}
+
+function backupJSON() {
+  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `SK_FINANCE_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+}
+
+function restoreJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed && parsed.fys) {
+        db = parsed;
+        saveDB();
+        alert('பேக்கப் தரவுகள் வெற்றிகரமாக மீட்டெடுக்கப்பட்டன!');
+      } else {
+        alert('தவறான பேக்கப் கோப்பு.');
+      }
+    } catch {
+      alert('கோப்பைப் படிக்க முடியவில்லை.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function exportExcel() {
+  const d = fy();
+  let html = `<table border="1">
+    <tr><th colspan="7">SK FINANCE LIMITED (NAMAKKAL) - ${db.currentFY}</th></tr>
+    <tr><th>Type</th><th>Name</th><th>Phone</th><th>Address</th><th>Principal</th><th>Rate %</th><th>Paid / Balance</th></tr>`;
+  d.members.forEach(m => {
+    const st = calcMemberStats(m);
+    const bal = m.loanKind === 'EMI' ? `Paid: ${st.paid} / Bal: ${st.balance}` : `Int Paid: ${st.intPaid} / Prin Bal: ${st.prinBalance}`;
+    html += `<tr><td>${m.loanKind}</td><td>${m.name}</td><td>${m.phone}</td><td>${m.address}</td><td>${m.principal}</td><td>${m.rate}</td><td>${bal}</td></tr>`;
+  });
+  html += `<tr><th colspan="7">PARTNERSHIP DEPOSITS</th></tr>`;
+  d.partners.forEach(p => {
+    html += `<tr><td>PARTNER</td><td>${p.name}</td><td>${p.phone}</td><td>${p.address}</td><td>${p.deposit}</td><td>${p.rate}</td><td>Monthly Int: ${Math.round(p.deposit*(p.rate/100))}</td></tr>`;
+  });
+  html += `</table>`;
+  const blob = new Blob([html], { type: 'application/vnd.ms-excel' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `SK_FINANCE_${db.currentFY.replace(/\s+/g, '_')}.xls`;
+  a.click();
+}
+
+function renderAll() {
+  renderFY();
+  populateDropdowns();
+  renderDashboard();
+  renderEmiSection();
+  renderInterestSection();
+  renderBanksAndPartners();
+  renderLedger();
+  renderReminders();
+}
+
+renderAll();
+</script>
+</body>
+</html>
