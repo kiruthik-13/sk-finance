@@ -2863,9 +2863,40 @@ const DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1_9ytvuR4UO9jSw
 const DRIVE_IDB_NAME = 'sk_finance_drive_v1';
 const DRIVE_IDB_STORE = 'handles';
 let driveHandleCache = null;
+let driveNativeFolder = '';
+const driveNativeQueue = [];
+
+/* The Windows app embeds a native folder picker + writer via WebView2 messages */
+function driveNative() {
+  const bridge = window.chrome && window.chrome.webview;
+  const ok = !!(bridge && typeof bridge.postMessage === 'function' && /^skfinance\.local$/i.test(location.hostname));
+  if (ok && !driveNative.ready) {
+    driveNative.ready = true;
+    bridge.addEventListener('message', event => {
+      const text = typeof event.data === 'string' ? event.data : '';
+      const waiter = driveNativeQueue.shift();
+      if (!waiter) return;
+      if (text.indexOf('drive:err|') === 0) waiter.reject(new Error(text.slice(9) || 'Drive error'));
+      else waiter.resolve(text.replace(/^drive:[a-z]+\|/, ''));
+    });
+  }
+  return ok;
+}
+
+function driveNativeRequest(message) {
+  return new Promise((resolve, reject) => {
+    driveNativeQueue.push({ resolve, reject });
+    try {
+      window.chrome.webview.postMessage(message);
+    } catch (err) {
+      driveNativeQueue.pop();
+      reject(err);
+    }
+  });
+}
 
 function driveSupported() {
-  return typeof window.showDirectoryPicker === 'function';
+  return driveNative() || typeof window.showDirectoryPicker === 'function';
 }
 
 function driveToast(msg, ms) {
@@ -2942,6 +2973,12 @@ function driveDataUrlToBlob(dataUrl) {
 }
 
 async function driveWrite(dir, name, data) {
+  if (dir && dir.native) {
+    const rel = dir.rel ? dir.rel + '/' + name : name;
+    const base64 = await driveBase64(data);
+    await driveNativeRequest('drive:save|' + rel + '|' + base64);
+    return name;
+  }
   const handle = await dir.getFileHandle(name, { create: true });
   const writer = await handle.createWritable();
   await writer.write(data);
@@ -2949,7 +2986,48 @@ async function driveWrite(dir, name, data) {
   return name;
 }
 
+function driveBase64(data) {
+  if (typeof data === 'string') {
+    const bytes = new TextEncoder().encode(data);
+    let binary = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return Promise.resolve(btoa(binary));
+  }
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = String(reader.result || '');
+      resolve(result.slice(result.indexOf(',') + 1));
+    };
+    reader.onerror = () => reject(reader.error || new Error('File read failed'));
+    reader.readAsDataURL(data);
+  });
+}
+
+async function driveSubdir(dir, name) {
+  if (dir && dir.native) {
+    return { native: true, name: name, rel: dir.rel ? dir.rel + '/' + name : name };
+  }
+  return dir.getDirectoryHandle(name, { create: true });
+}
+
 async function drivePickFolder(force) {
+  if (driveNative()) {
+    if (!force && driveNativeFolder) return { native: true, rel: '', name: driveNativeFolder };
+    let folder = '';
+    try { folder = await driveNativeRequest(force ? 'drive:choose' : 'drive:info'); } catch { folder = ''; }
+    if (!folder && !force) {
+      try { folder = await driveNativeRequest('drive:choose'); } catch { folder = ''; }
+    }
+    if (folder) {
+      driveNativeFolder = folder;
+      return { native: true, rel: '', name: folder };
+    }
+    return null;
+  }
   if (!driveSupported()) return null;
   if (force) driveHandleCache = null;
   let saved = driveHandleCache || (await driveIdbGet('backupFolder'));
@@ -2985,7 +3063,7 @@ async function driveBackup() {
   try {
     dir = await drivePickFolder(false);
   } catch (err) {
-    if (err && err.name === 'AbortError') { driveToast('Drive backup ரத்து செய்யப்பட்டது'); return; }
+    if (driveIsCancel(err)) { driveToast('Drive backup ரத்து செய்யப்பட்டது'); return; }
     driveFallback('Drive folder-ஐ திறக்க முடியவில்லை');
     return;
   }
@@ -2995,6 +3073,7 @@ async function driveBackup() {
     await driveWrite(dir, name, new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
     driveToast(`☁️ "${dir.name}" folder-ல் ${name} சேமிக்கப்பட்டது`);
   } catch (err) {
+    if (driveIsCancel(err)) { driveToast('Drive backup ரத்து செய்யப்பட்டது'); return; }
     driveToast('Drive சேமிப்பு தோல்வி: ' + ((err && err.message) || err), 8000);
   }
 }
@@ -3008,8 +3087,14 @@ async function driveChangeFolder() {
     const dir = await drivePickFolder(true);
     if (dir) driveToast(`📁 இனி backup "${dir.name}" folder-க்குச் சேமிக்கப்படும்`);
   } catch (err) {
-    if (err && err.name !== 'AbortError') driveToast('Folder தேர்வு தோல்வி: ' + ((err && err.message) || err), 8000);
+    if (!driveIsCancel(err)) driveToast('Folder தேர்வு தோல்வி: ' + ((err && err.message) || err), 8000);
   }
+}
+
+function driveIsCancel(err) {
+  if (!err) return false;
+  if (err.name === 'AbortError') return true;
+  return /cancel/i.test(String(err.message || ''));
 }
 
 async function driveExportDocs() {
@@ -3021,7 +3106,7 @@ async function driveExportDocs() {
   try {
     root = await drivePickFolder(false);
   } catch (err) {
-    if (err && err.name === 'AbortError') return;
+    if (driveIsCancel(err)) return;
     driveToast('Drive folder-ஐ திறக்க முடியவில்லை', 7000);
     return;
   }
@@ -3029,7 +3114,7 @@ async function driveExportDocs() {
   try {
     const data = fy();
     const fyLabel = driveSafeName(String(db.currentFY).replace(/^FY\s*/i, ''), 'FY');
-    const outDir = await root.getDirectoryHandle(`Customer Documents ${fyLabel}`, { create: true });
+    const outDir = await driveSubdir(root, `Customer Documents ${fyLabel}`);
     let photos = 0;
     let signed = 0;
     const rows = [['Name', 'Phone', 'Address', 'Loan Type', 'Principal', 'Rate %', 'Tenure', 'Date', 'Documents on file', 'Photo file', 'Signed agreement file']];
@@ -3055,7 +3140,7 @@ async function driveExportDocs() {
 
     const partners = data.partners || [];
     if (partners.length) {
-      const pDir = await outDir.getDirectoryHandle('Partners', { create: true });
+      const pDir = await driveSubdir(outDir, 'Partners');
       const pRows = [['Name', 'Phone', 'Address', 'Deposit', 'Rate %', 'Date', 'Photo file']];
       for (const p of partners) {
         let photoName = '';
@@ -3072,6 +3157,7 @@ async function driveExportDocs() {
 
     driveToast(`📤 "${outDir.name}" folder-ல் ${photos} photo, ${signed} ஒப்பந்தம், customers.csv சேமிக்கப்பட்டது`, 8000);
   } catch (err) {
+    if (driveIsCancel(err)) { driveToast('Documents சேமிப்பு ரத்து செய்யப்பட்டது'); return; }
     driveToast('Documents சேமிப்பு தோல்வி: ' + ((err && err.message) || err), 8000);
   }
 }
