@@ -1,5 +1,5 @@
-const CACHE = 'sk-finance-v1';
-const ASSETS = ['./index.html', './manifest.json', './favicon.ico', './icon-192.png', './icon-512.png'];
+const CACHE = 'sk-finance-v2';
+const ASSETS = ['./index.html', './manifest.json', './favicon.ico', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(

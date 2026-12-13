@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "SK Finance Limited — Namakkal",
   "short_name": "SK Finance",
   "description": "SK Finance Limited Namakkal — EMI and interest loans, collections, bank and partner balances, ledger and loan agreements.",
@@ -9,6 +10,7 @@
   "orientation": "any",
   "background_color": "#eef2f7",
   "theme_color": "#0a1428",
+  "categories": ["finance", "business", "productivity"],
   "icons": [
     {
       "src": "icon-192.png",
@@ -21,6 +23,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

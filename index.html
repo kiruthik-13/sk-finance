@@ -9,6 +9,10 @@
 <link rel="manifest" href="manifest.json" />
 <meta name="theme-color" content="#0a1428" />
 <meta name="application-name" content="SK Finance" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="SK Finance" />
 <style>
   :root {
     --navy-900: #0a1428;
@@ -590,6 +594,7 @@
     </div>
 
     <div class="header-right">
+      <button id="pwaInstallBtn" class="btn-3d btn-soft" style="display:none;" onclick="installApp()">📲 Install App</button>
       <button class="btn-3d btn-emerald" onclick="backupJSON()">💾 Backup</button>
       <label class="btn-3d btn-soft" style="margin:0;">
         📂 Restore <input type="file" accept=".json" onchange="restoreJSON(event)" style="display:none;" />
@@ -2228,6 +2233,45 @@ function renderAll() {
   renderBanksAndPartners();
   renderLedger();
   renderReminders();
+}
+
+/* ==================== INSTALL AS APP (PWA) ==================== */
+let deferredInstallPrompt = null;
+const installBtnEl = () => document.getElementById('pwaInstallBtn');
+const isStandaloneMode = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if (!isStandaloneMode()) installBtnEl().style.display = 'inline-flex';
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  installBtnEl().style.display = 'none';
+});
+
+function installApp() {
+  const btn = installBtnEl();
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(() => {
+      deferredInstallPrompt = null;
+      btn.style.display = 'none';
+    });
+    return;
+  }
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+    alert('iPhone / iPad: Safari-ல் கீழே உள்ள Share (⬆️) பொத்தானை அழுத்தி, "Add to Home Screen" தேர்ந்தெடுக்கவும்.');
+  } else if (isStandaloneMode()) {
+    alert('இந்த ஆப் ஏற்கனவே நிறுவப்பட்டுள்ளது — Home Screen-ல் SK Finance ஐகானைப் பாருங்கள்.');
+  } else {
+    alert('Browser மெனுவில் (⋮) "Install app" அல்லது "Add to Home screen" தேர்ந்தெடுக்கவும்.');
+  }
+}
+
+if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !isStandaloneMode()) {
+  installBtnEl().style.display = 'inline-flex';
 }
 
 renderAll();
