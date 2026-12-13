@@ -2,7 +2,7 @@
 <html lang="ta">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>SK FINANCE LIMITED — Namakkal | 3D Executive Financial Suite</title>
 <link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="apple-touch-icon" href="icon-192.png" />
@@ -552,7 +552,7 @@
   }
 
   @media print {
-    .sticky-shell, .no-print { display: none !important; }
+    .sticky-shell, .no-print, .m-tabbar, .m-sheet-backdrop { display: none !important; }
     body { background: #fff !important; }
     main { margin: 0; padding: 0; max-width: 100%; }
     .card-3d { box-shadow: none !important; border: none !important; padding: 0 !important; }
@@ -560,14 +560,333 @@
     .modal-box { box-shadow: none; border: none; max-height: none; padding: 0; }
   }
 
-  @media (max-width: 860px) {
-    header {
-      grid-template-columns: 1fr;
-      text-align: center;
+  /* ==================== MOBILE APP LAYOUT ==================== */
+  .m-tabbar, .m-sheet-backdrop { display: none; }
+
+  @media (max-width: 1080px) {
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
     }
-    .header-left, .header-right {
+    button, select, input, textarea, label.btn-3d, .mode-pill {
+      touch-action: manipulation;
+    }
+
+    /* ---------- compact top brand bar ---------- */
+    header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      padding-top: calc(8px + env(safe-area-inset-top));
+      border-bottom-width: 2px;
+    }
+    .header-center {
+      order: 1;
+      flex: 1 1 auto;
+      min-width: 0;
+      justify-content: flex-start;
+      text-align: left;
+      gap: 8px;
+    }
+    .sk-3d-crest {
+      width: 38px;
+      height: 38px;
+      font-size: 15px;
+      border-radius: 11px;
+      border-width: 1.5px;
+      transform: none;
+      box-shadow:
+        0 3px 0 #92400e,
+        0 6px 12px rgba(0, 0, 0, 0.35),
+        inset 0 1px 2px rgba(255, 255, 255, 0.7);
+    }
+    .brand-titles { min-width: 0; }
+    .brand-titles h1 { font-size: 12.5px; letter-spacing: 0; line-height: 1.15; }
+    .brand-titles .sub-en { font-size: 9px; letter-spacing: 1.4px; margin-top: 0; }
+    .brand-titles .addr-tag { display: none; }
+
+    .header-left { order: 2; margin-left: auto; flex-wrap: nowrap; gap: 6px; }
+    .header-left .btn-gold, .header-left #saveStatus { display: none; }
+    .fy-pill { padding: 3px 7px; border-radius: 8px; }
+    .fy-pill select { font-size: 12px; max-width: 88px; }
+    .header-right { display: none; }
+    .sticky-shell { box-shadow: 0 6px 18px rgba(10, 20, 40, 0.18); }
+
+    /* ---------- desktop tab strip becomes a bottom app bar ---------- */
+    nav.main-nav { display: none; }
+
+    .m-tabbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 160;
+      display: flex;
+      align-items: stretch;
+      background: rgba(255, 255, 255, 0.98);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid #cbd5e1;
+      box-shadow: 0 -8px 22px rgba(15, 23, 42, 0.10);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .m-tabbar button {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 2px 6px;
+      background: none;
+      border: none;
+      color: #52627a;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.1;
+      cursor: pointer;
+    }
+    .m-tabbar button .mi { font-size: 19px; line-height: 1; }
+    .m-tabbar button span:last-child {
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .m-tabbar button.active {
+      color: #0a1428;
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.22), rgba(251, 191, 36, 0));
+      box-shadow: inset 0 3px 0 #f59e0b;
+    }
+    .m-tabbar button:active { background: #eef2f7; }
+
+    /* ---------- bottom sheet menu ---------- */
+    .m-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 320;
+      align-items: flex-end;
+      background: rgba(10, 20, 40, 0.55);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+    .m-sheet-backdrop.open { display: flex; }
+    .m-sheet {
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 20px 20px 0 0;
+      padding: 6px 14px calc(14px + env(safe-area-inset-bottom));
+      box-shadow: 0 -14px 36px rgba(0, 0, 0, 0.3);
+      animation: mSheetUp 0.22s ease;
+    }
+    @keyframes mSheetUp {
+      from { transform: translateY(36px); opacity: 0.5; }
+      to { transform: none; opacity: 1; }
+    }
+    .m-sheet-grip {
+      width: 44px;
+      height: 4px;
+      border-radius: 99px;
+      background: #cbd5e1;
+      margin: 6px auto 12px;
+    }
+    .m-sheet-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #64748b;
+      margin: 0 2px 10px;
+    }
+    .m-sheet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .m-sheet-grid > button,
+    .m-sheet-grid > label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 52px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #dbe3ee;
+      background: linear-gradient(180deg, #ffffff, #f5f8fc);
+      box-shadow: 0 2px 0 #e2e8f0;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+      text-align: left;
+      cursor: pointer;
+    }
+    .m-sheet-grid > button > span:first-child,
+    .m-sheet-grid > label > span:first-child {
+      font-size: 18px;
+      line-height: 1;
+    }
+    .m-sheet-grid > button:active,
+    .m-sheet-grid > label:active { background: #eef2f7; }
+    .m-sheet-grid .danger {
+      color: #9f1239;
+      border-color: #fecdd3;
+      background: linear-gradient(180deg, #ffffff, #fff1f2);
+      box-shadow: 0 2px 0 #fecdd3;
+    }
+    .m-close {
+      width: 100%;
+      margin-top: 11px;
+      min-height: 48px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #1e293b, #0f172a);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ---------- content rhythm ---------- */
+    main {
+      margin: 10px auto 0;
+      padding: 0 10px calc(96px + env(safe-area-inset-bottom));
+    }
+    .card-3d {
+      padding: 14px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      box-shadow:
+        0 8px 18px -8px rgba(15, 23, 42, 0.14),
+        0 3px 0 #d5dfec;
+    }
+    .card-3d > h3 { font-size: 14px; line-height: 1.4; }
+    .card-3d > div[style*="display:flex"] { flex-wrap: wrap; }
+    .two-col { grid-template-columns: 1fr; gap: 12px; }
+    .two-col > * { min-width: 0; }
+    .card-3d { min-width: 0; }
+    .form-grid { grid-template-columns: 1fr; gap: 10px; }
+    .field label { font-size: 12.5px; }
+    input, select, textarea {
+      font-size: 16px;
+      padding: 10px 12px;
+      min-height: 46px;
+      border-radius: 11px;
+    }
+    textarea { min-height: 84px; }
+    .btn-3d {
+      min-height: 44px;
+      padding: 10px 14px;
+      font-size: 13px;
+      border-radius: 11px;
       justify-content: center;
     }
+    .mode-pills { gap: 7px; margin-bottom: 10px; }
+    .mode-pill {
+      flex: 1 1 100%;
+      min-height: 46px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* ---------- dashboard ---------- */
+    .kpi-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi-3d {
+      padding: 12px;
+      border-radius: 14px;
+      box-shadow:
+        0 4px 0 rgba(15, 23, 42, 0.10),
+        0 10px 18px rgba(15, 23, 42, 0.08);
+    }
+    .kpi-3d:hover { transform: none; }
+    .kpi-top { flex-direction: column; align-items: flex-start; gap: 5px; }
+    .kpi-title { font-size: 11px; letter-spacing: 0.2px; line-height: 1.25; }
+    .kpi-val { font-size: 17.5px; margin: 6px 0 3px; word-break: break-word; }
+    .kpi-sub { font-size: 11px; line-height: 1.3; }
+    .quick-chip { min-height: 30px; padding: 6px 9px; font-size: 11px; }
+    main small, .card-3d small { font-size: 12px; line-height: 1.45; }
+    .dash-actions {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    .dash-actions .btn-3d { width: 100%; }
+
+    /* ---------- tables: swipe sideways, keep the name column visible ---------- */
+    .table-wrap {
+      position: relative;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 10px;
+    }
+    .table-wrap table { width: max-content; min-width: 100%; }
+    th, td { padding: 9px 10px; font-size: 13px; }
+    th:first-child, td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #ffffff;
+      box-shadow: 1px 0 0 #e2e8f0;
+    }
+    th:first-child { background: #eef2f7; }
+
+    /* ---------- modals become bottom sheets ---------- */
+    .modal-backdrop { padding: 0; align-items: flex-end; }
+    .modal-box {
+      max-width: 100%;
+      max-height: 94vh;
+      border-radius: 18px 18px 0 0;
+      padding: 16px 14px calc(16px + env(safe-area-inset-bottom));
+    }
+
+    /* ---------- agreement sheet ---------- */
+    .a4-sheet { padding: 14px; font-size: 12.5px; }
+    .a4-sheet table {
+      width: 100%;
+      min-width: 0;
+      table-layout: fixed;
+    }
+    .a4-sheet th, .a4-sheet td {
+      padding: 6px 7px;
+      font-size: 11.5px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .a4-sheet h2 { font-size: 16px !important; }
+    .a4-sheet .no-print { flex-wrap: wrap; }
+    .a4-sheet .no-print .btn-3d { flex: 1 1 100%; }
+
+    /* form action rows: full width, thumb friendly */
+    .card-3d form > div[style*="display:flex"] > .btn-3d { flex: 1 1 auto; min-height: 48px; }
+    .card-3d form > div[style*="display:flex"] { flex-wrap: wrap; }
+  }
+
+  /* tablets & landscape phones: use the room for a slightly larger app chrome */
+  @media (min-width: 720px) and (max-width: 1080px) {
+    .sk-3d-crest { width: 46px; height: 46px; font-size: 18px; border-radius: 13px; }
+    .brand-titles h1 { font-size: 16px; }
+    .brand-titles .sub-en { font-size: 10.5px; letter-spacing: 1.8px; }
+    .fy-pill select { font-size: 13px; max-width: 120px; }
+    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    .kpi-val { font-size: 20px; }
+    .kpi-title { font-size: 11px; }
+    .m-tabbar button { font-size: 11.5px; min-height: 54px; }
+    .m-tabbar button .mi { font-size: 22px; }
+  }
+
+  @media (max-width: 380px) {
+    .kpi-grid { gap: 8px; }
+    .kpi-val { font-size: 16px; }
+    .m-tabbar button { font-size: 9px; }
+    .m-sheet-grid { gap: 8px; }
+    .m-sheet-grid > button, .m-sheet-grid > label { font-size: 11.5px; padding: 9px 10px; }
   }
 </style>
 </head>
@@ -616,6 +935,36 @@
   </nav>
 </div>
 
+<!-- ==================== MOBILE BOTTOM APP BAR ==================== -->
+<nav class="m-tabbar no-print" id="mobileTabbar" aria-label="Main navigation">
+  <button data-tab="dashboard" class="active" onclick="switchTab('dashboard')"><span class="mi">🏠</span><span>முகப்பு</span></button>
+  <button data-tab="emi" onclick="switchTab('emi')"><span class="mi">📘</span><span>EMI</span></button>
+  <button data-tab="interest" onclick="switchTab('interest')"><span class="mi">📙</span><span>வட்டி</span></button>
+  <button data-tab="banksPartners" onclick="switchTab('banksPartners')"><span class="mi">🏦</span><span>பேங்க்</span></button>
+  <button onclick="openMoreSheet()"><span class="mi">☰</span><span>மேலும்</span></button>
+</nav>
+
+<!-- ==================== MOBILE "MORE" SHEET ==================== -->
+<div class="m-sheet-backdrop no-print" id="moreSheet" onclick="if (event.target === this) closeMoreSheet()">
+  <div class="m-sheet" role="dialog" aria-modal="true" aria-label="More options">
+    <div class="m-sheet-grip"></div>
+    <div class="m-sheet-title">மேலும் விருப்பங்கள்</div>
+    <div class="m-sheet-grid">
+      <button onclick="closeMoreSheet(); switchTab('ledger')"><span>📒</span><span>வரவு / செலவு</span></button>
+      <button onclick="closeMoreSheet(); switchTab('crm')"><span>📞</span><span>அட்ரஸ் &amp; WhatsApp</span></button>
+      <button onclick="closeMoreSheet(); switchTab('agreement')"><span>📜</span><span>ஒப்பந்தம் (A4)</span></button>
+      <button onclick="rolloverFY()"><span>🗓️</span><span>+ புதிய FY</span></button>
+      <button onclick="backupJSON()"><span>💾</span><span>Backup</span></button>
+      <label style="margin:0;"><span>📂</span><span>Restore</span><input type="file" accept=".json" onchange="restoreJSON(event)" style="display:none;" /></label>
+      <button onclick="exportExcel()"><span>📊</span><span>Excel</span></button>
+      <button onclick="window.print()"><span>🖨️</span><span>A4 Print</span></button>
+      <button id="mInstallBtn" onclick="installApp()"><span>📲</span><span>Install App</span></button>
+      <button class="danger" onclick="handleClearSample()"><span>🗑️</span><span>Clear Sample</span></button>
+    </div>
+    <button class="m-close" onclick="closeMoreSheet()">மூடு (Close)</button>
+  </div>
+</div>
+
 <main>
   <!-- ==================== 1. DASHBOARD ==================== -->
   <section id="tab-dashboard">
@@ -624,7 +973,7 @@
         <h2 style="margin:0;color:#0f172a;font-size:20px;">நிதி நிலை & பணப்புழக்க சுருக்கம் (<span id="dashFyLabel"></span>)</h2>
         <small style="color:#475569;font-weight:600;">கீழே உள்ள எந்தவொரு 3D அட்டையையும் அல்லது "+ சேர்" பொத்தானையும் தொட்டால் நேரடியாக உள்ளே சென்று பதிவு செய்யலாம்.</small>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div class="dash-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn-3d btn-navy" onclick="goAndFocus('emi','emiName')">+ EMI கடன் சேர்</button>
         <button class="btn-3d btn-gold" onclick="goAndFocus('interest','intName')">+ வட்டி நபர் சேர்</button>
         <button class="btn-3d btn-emerald" onclick="goAndFocus('banksPartners','bankName')">+ பேங்க் சேர்</button>
@@ -1170,9 +1519,11 @@ function switchTab(tabKey) {
     document.getElementById('tab-' + k).classList.add('hidden');
   });
   document.getElementById('tab-' + tabKey).classList.remove('hidden');
-  document.querySelectorAll('#mainNav button').forEach(b => {
+  document.querySelectorAll('#mainNav button, #mobileTabbar button[data-tab]').forEach(b => {
     b.classList.toggle('active', b.dataset.tab === tabKey);
   });
+  closeMoreSheet(true);
+  if (window.scrollY > 8) window.scrollTo(0, 0);
   if (tabKey === 'agreement') renderAgreementSection();
 }
 
@@ -1180,12 +1531,31 @@ function goAndFocus(tabKey, inputId) {
   switchTab(tabKey);
   setTimeout(() => {
     const el = document.getElementById(inputId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el.focus();
-    }
-  }, 60);
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    const top = el.getBoundingClientRect().top + window.scrollY - 120;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }, 80);
 }
+
+/* ==================== MOBILE "MORE" SHEET ==================== */
+function openMoreSheet() {
+  const sheet = document.getElementById('moreSheet');
+  if (!sheet) return;
+  sheet.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMoreSheet(silent) {
+  const sheet = document.getElementById('moreSheet');
+  if (!sheet || !sheet.classList.contains('open')) return;
+  sheet.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeMoreSheet();
+});
 
 /* ==================== FY MANAGEMENT ==================== */
 function renderFY() {
@@ -2237,28 +2607,28 @@ function renderAll() {
 
 /* ==================== INSTALL AS APP (PWA) ==================== */
 let deferredInstallPrompt = null;
-const installBtnEl = () => document.getElementById('pwaInstallBtn');
+const installBtnEls = () => ['pwaInstallBtn', 'mInstallBtn'].map(id => document.getElementById(id)).filter(Boolean);
+const setInstallButtons = show => installBtnEls().forEach(b => { b.style.display = show ? 'flex' : 'none'; });
 const isDesktopApp = () => location.hostname === 'skfinance.local';
 const isStandaloneMode = () => isDesktopApp() || window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
   deferredInstallPrompt = e;
-  if (!isStandaloneMode()) installBtnEl().style.display = 'inline-flex';
+  if (!isStandaloneMode()) setInstallButtons(true);
 });
 
 window.addEventListener('appinstalled', () => {
   deferredInstallPrompt = null;
-  installBtnEl().style.display = 'none';
+  setInstallButtons(false);
 });
 
 function installApp() {
-  const btn = installBtnEl();
   if (deferredInstallPrompt) {
     deferredInstallPrompt.prompt();
     deferredInstallPrompt.userChoice.then(() => {
       deferredInstallPrompt = null;
-      btn.style.display = 'none';
+      setInstallButtons(false);
     });
     return;
   }
@@ -2272,11 +2642,11 @@ function installApp() {
 }
 
 if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !isStandaloneMode()) {
-  installBtnEl().style.display = 'inline-flex';
+  setInstallButtons(true);
 }
 
 if (isStandaloneMode()) {
-  installBtnEl().style.display = 'none';
+  setInstallButtons(false);
 }
 
 renderAll();
