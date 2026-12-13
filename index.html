@@ -3051,11 +3051,31 @@ async function drivePickFolder(force) {
 
 function driveFallback(reason) {
   backupJSON();
-  driveToast(reason + '. கோப்பு Downloads-ல் சேமிக்கப்பட்டது — Google Drive for desktop-ல் அதே folder-ஐ தேர்ந்தெடுத்தால் தானாக sync ஆகும்.', 9000);
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  driveToast(reason + (mobile
+    ? '. கோப்பு Downloads-ல் சேமிக்கப்பட்டது — Google Drive app-ல் Upload செய்து வைத்துக் கொள்ளலாம்.'
+    : '. கோப்பு Downloads-ல் சேமிக்கப்பட்டது — Google Drive for desktop-ல் அதே folder-ஐ தேர்ந்தெடுத்தால் தானாக sync ஆகும்.'), 9000);
+}
+
+/* Phones cannot pick a desktop folder, so hand the backup to the system share sheet
+   (Google Drive appears there and saves it into the account). */
+async function driveShareBackup() {
+  try {
+    if (!navigator.share || !navigator.canShare) return false;
+    const name = `SK_FINANCE_Backup_${localDateStr()}.json`;
+    const file = new File([JSON.stringify(db, null, 2)], name, { type: 'application/json' });
+    if (!navigator.canShare({ files: [file] })) return false;
+    await navigator.share({ files: [file], title: name });
+    driveToast('Google Drive-ல் சேமிக்க Share sheet-ல் Drive-ஐ தேர்ந்தெடுக்கவும்.');
+    return true;
+  } catch (err) {
+    return !!(err && err.name === 'AbortError');
+  }
 }
 
 async function driveBackup() {
   if (!driveSupported()) {
+    if (await driveShareBackup()) return;
     driveFallback('இந்த browser-ல் folder-க்கு நேரடியாக save செய்ய முடியாது');
     return;
   }
