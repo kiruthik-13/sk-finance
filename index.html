@@ -594,7 +594,7 @@
     </div>
 
     <div class="header-right">
-      <button id="pwaInstallBtn" class="btn-3d btn-soft" style="display:none;" onclick="installApp()">📲 Install App</button>
+      <button id="pwaInstallBtn" class="btn-3d btn-soft" onclick="installApp()">📲 Install App</button>
       <button class="btn-3d btn-emerald" onclick="backupJSON()">💾 Backup</button>
       <label class="btn-3d btn-soft" style="margin:0;">
         📂 Restore <input type="file" accept=".json" onchange="restoreJSON(event)" style="display:none;" />
@@ -2272,6 +2272,10 @@ function installApp() {
 
 if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !isStandaloneMode()) {
   installBtnEl().style.display = 'inline-flex';
+}
+
+if (isStandaloneMode()) {
+  installBtnEl().style.display = 'none';
 }
 
 renderAll();
