@@ -204,6 +204,7 @@
     font-weight: 600;
     line-height: 1.35;
     text-align: left;
+    text-decoration: none;
     cursor: pointer;
     white-space: normal;
   }
@@ -1084,6 +1085,37 @@
       animation: none !important;
     }
   }
+
+  /* ==================== TOAST (Drive feedback) ==================== */
+  #driveToast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translate(-50%, 14px);
+    max-width: min(92vw, 470px);
+    padding: 11px 16px;
+    border-radius: 12px;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 100000;
+  }
+
+  #driveToast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  @media screen and (max-width: 1080px) {
+    #driveToast { bottom: 86px; }
+  }
 </style>
 </head>
 <body>
@@ -1126,6 +1158,10 @@
         <button class="btn-3d btn-soft hdr-more-btn" aria-label="மேலும் விருப்பங்கள்" aria-haspopup="true" aria-expanded="false" aria-controls="hdrMorePanel" title="மேலும் விருப்பங்கள்" onclick="toggleHdrMore(event)">⋯</button>
         <div class="hdr-more-panel" id="hdrMorePanel">
           <button id="pwaInstallBtn" class="hdr-more-item" onclick="installApp()">📲 Install App</button>
+          <button class="hdr-more-item" onclick="closeHdrMore(); driveBackup(event)">☁️ Drive Backup</button>
+          <button class="hdr-more-item" onclick="closeHdrMore(); driveExportDocs()">📤 Docs to Drive</button>
+          <button class="hdr-more-item" onclick="closeHdrMore(); driveChangeFolder()">📁 Drive Folder</button>
+          <a class="hdr-more-item" href="https://drive.google.com/drive/folders/1_9ytvuR4UO9jSwAlw0L-P9knjtO4Fznh" target="_blank" rel="noopener">🌐 Open in Drive</a>
           <label class="hdr-more-item">
             📂 Restore <input type="file" accept=".json" onchange="restoreJSON(event)" style="display:none;" />
           </label>
@@ -1166,6 +1202,8 @@
       <button onclick="closeMoreSheet(); switchTab('agreement')"><span>📜</span><span>ஒப்பந்தம் (A4)</span></button>
       <button onclick="rolloverFY()"><span>🗓️</span><span>+ புதிய FY</span></button>
       <button onclick="backupJSON()"><span>💾</span><span>Backup</span></button>
+      <button onclick="driveBackup()"><span>☁️</span><span>Drive Backup</span></button>
+      <button onclick="driveExportDocs()"><span>📤</span><span>Docs to Drive</span></button>
       <label style="margin:0;"><span>📂</span><span>Restore</span><input type="file" accept=".json" onchange="restoreJSON(event)" style="display:none;" /></label>
       <button onclick="exportExcel()"><span>📊</span><span>Excel</span></button>
       <button onclick="window.print()"><span>🖨️</span><span>A4 Print</span></button>
@@ -1706,6 +1744,14 @@ function fmt(n) {
   return '₹' + Number(n || 0).toLocaleString('en-IN');
 }
 
+/* Local (IST) calendar date — UTC would show yesterday just after midnight */
+function localDateStr(offsetDays) {
+  const d = new Date();
+  if (offsetDays) d.setDate(d.getDate() + offsetDays);
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
 /* ==================== TODAY DATE & DAY (Tamil) ==================== */
 const TA_WEEKDAYS = ['ஞாயிறு', 'திங்கள்', 'செவ்வாய்', 'புதன்', 'வியாழன்', 'வெள்ளி', 'சனி'];
 const TA_MONTHS = ['ஜனவரி', 'பிப்ரவரி', 'மார்ச்', 'ஏப்ரல்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆகஸ்ட்', 'செப்டம்பர்', 'அக்டோபர்', 'நவம்பர்', 'டிசம்பர்'];
@@ -2030,7 +2076,7 @@ function saveEmiMember(e) {
     principal: Number(document.getElementById('emiPrincipal').value),
     rate: Number(document.getElementById('emiRate').value),
     tenure: Math.max(1, Number(document.getElementById('emiTenure').value)),
-    date: document.getElementById('emiDate').value || new Date().toISOString().slice(0, 10),
+    date: document.getElementById('emiDate').value || localDateStr(),
     docs: document.getElementById('emiDocs').value.trim(),
     photo: document.getElementById('emiPhotoData').value,
     signedFile: editId ? (fy().members.find(x => x.id === editId)?.signedFile || null) : null
@@ -2176,7 +2222,7 @@ function saveIntMember(e) {
     principal: Number(document.getElementById('intPrincipal').value),
     rate: Number(document.getElementById('intRate').value),
     tenure: 0,
-    date: document.getElementById('intDate').value || new Date().toISOString().slice(0, 10),
+    date: document.getElementById('intDate').value || localDateStr(),
     docs: document.getElementById('intDocs').value.trim(),
     photo: document.getElementById('intPhotoData').value,
     signedFile: editId ? (fy().members.find(x => x.id === editId)?.signedFile || null) : null
@@ -2361,7 +2407,7 @@ function savePartner(e) {
     address: document.getElementById('partnerAddress').value.trim(),
     deposit: Number(document.getElementById('partnerDeposit').value),
     rate: Number(document.getElementById('partnerRate').value),
-    date: document.getElementById('partnerDate').value || new Date().toISOString().slice(0, 10),
+    date: document.getElementById('partnerDate').value || localDateStr(),
     photo: document.getElementById('partnerPhotoData').value
   };
   if (editId) {
@@ -2680,7 +2726,7 @@ function renderAgreementSection() {
 
 function renderAgreementPreview() {
   const id = Number(document.getElementById('agrMemberSelect').value);
-  const m = fy().members.find(x => x.id === id) || { name: '____________________', phone: '__________', address: '____________________', principal: 0, rate: 0, tenure: 0, loanKind: 'EMI', docs: 'Aadhaar, PAN, RC Book', date: new Date().toISOString().slice(0, 10) };
+  const m = fy().members.find(x => x.id === id) || { name: '____________________', phone: '__________', address: '____________________', principal: 0, rate: 0, tenure: 0, loanKind: 'EMI', docs: 'Aadhaar, PAN, RC Book', date: localDateStr() };
 
   document.getElementById('agreementPreviewArea').innerHTML = `
     <div class="a4-sheet" id="printableAgreementDoc">
@@ -2738,7 +2784,7 @@ function uploadSignedAgreement(event) {
     m.signedFile = {
       name: file.name,
       type: file.type,
-      date: new Date().toISOString().slice(0, 10),
+      date: localDateStr(),
       dataUrl: e.target.result
     };
     saveDB();
@@ -2776,7 +2822,7 @@ function populateDropdowns() {
   const partOpts = fy().partners.map(p => `<option value="${p.id}">${p.name} (வைப்பு: ${fmt(p.deposit)})</option>`).join('');
   document.getElementById('pLogPartner').innerHTML = partOpts || '<option value="">பார்ட்னர்கள் இல்லை</option>';
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localDateStr();
   ['emiDate', 'emiRecDate', 'intDate', 'intRecDate', 'partnerDate', 'pLogDate', 'ledDate'].forEach(id => {
     const el = document.getElementById(id);
     if (el && !el.value) el.value = today;
@@ -2787,7 +2833,7 @@ function backupJSON() {
   const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `SK_FINANCE_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `SK_FINANCE_Backup_${localDateStr()}.json`;
   a.click();
 }
 
@@ -2810,6 +2856,224 @@ function restoreJSON(event) {
     }
   };
   reader.readAsText(file);
+}
+
+/* ==================== GOOGLE DRIVE FOLDER BACKUP ==================== */
+const DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1_9ytvuR4UO9jSwAlw0L-P9knjtO4Fznh';
+const DRIVE_IDB_NAME = 'sk_finance_drive_v1';
+const DRIVE_IDB_STORE = 'handles';
+let driveHandleCache = null;
+
+function driveSupported() {
+  return typeof window.showDirectoryPicker === 'function';
+}
+
+function driveToast(msg, ms) {
+  let el = document.getElementById('driveToast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'driveToast';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(driveToast._timer);
+  driveToast._timer = setTimeout(() => el.classList.remove('show'), ms || 5200);
+}
+
+function driveIdbOpen() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DRIVE_IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(DRIVE_IDB_STORE)) req.result.createObjectStore(DRIVE_IDB_STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function driveIdbGet(key) {
+  try {
+    const conn = await driveIdbOpen();
+    return await new Promise((resolve, reject) => {
+      const rq = conn.transaction(DRIVE_IDB_STORE, 'readonly').objectStore(DRIVE_IDB_STORE).get(key);
+      rq.onsuccess = () => resolve(rq.result || null);
+      rq.onerror = () => reject(rq.error);
+    });
+  } catch {
+    return null;
+  }
+}
+
+async function driveIdbSet(key, value) {
+  try {
+    const conn = await driveIdbOpen();
+    await new Promise((resolve, reject) => {
+      const tx = conn.transaction(DRIVE_IDB_STORE, 'readwrite');
+      tx.objectStore(DRIVE_IDB_STORE).put(value, key);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch {
+    /* file:// or private mode: keep the handle in memory for this session */
+  }
+}
+
+function driveSafeName(text, fallback) {
+  const clean = String(text == null ? '' : text)
+    .replace(/[\\/:*?"<>|\u0000-\u001f]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 80)
+    .replace(/[. ]+$/, '')
+    .trim();
+  return clean || fallback;
+}
+
+function driveDataUrlToBlob(dataUrl) {
+  const parts = String(dataUrl || '').split(',');
+  const mime = (parts[0].match(/data:([^;]+)/) || [])[1] || 'application/octet-stream';
+  const bin = atob(parts[1] || '');
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: mime });
+}
+
+async function driveWrite(dir, name, data) {
+  const handle = await dir.getFileHandle(name, { create: true });
+  const writer = await handle.createWritable();
+  await writer.write(data);
+  await writer.close();
+  return name;
+}
+
+async function drivePickFolder(force) {
+  if (!driveSupported()) return null;
+  if (force) driveHandleCache = null;
+  let saved = driveHandleCache || (await driveIdbGet('backupFolder'));
+  if (saved) {
+    try {
+      let permission = saved.queryPermission ? await saved.queryPermission({ mode: 'readwrite' }) : 'granted';
+      if (permission === 'prompt' && saved.requestPermission) permission = await saved.requestPermission({ mode: 'readwrite' });
+      if (permission === 'granted') {
+        driveHandleCache = saved;
+        return saved;
+      }
+    } catch {
+      /* permission check failed, ask again below */
+    }
+  }
+  const handle = await window.showDirectoryPicker({ id: 'skDrive', mode: 'readwrite', startIn: 'documents' });
+  driveHandleCache = handle;
+  await driveIdbSet('backupFolder', handle);
+  return handle;
+}
+
+function driveFallback(reason) {
+  backupJSON();
+  driveToast(reason + '. கோப்பு Downloads-ல் சேமிக்கப்பட்டது — Google Drive for desktop-ல் அதே folder-ஐ தேர்ந்தெடுத்தால் தானாக sync ஆகும்.', 9000);
+}
+
+async function driveBackup() {
+  if (!driveSupported()) {
+    driveFallback('இந்த browser-ல் folder-க்கு நேரடியாக save செய்ய முடியாது');
+    return;
+  }
+  let dir = null;
+  try {
+    dir = await drivePickFolder(false);
+  } catch (err) {
+    if (err && err.name === 'AbortError') { driveToast('Drive backup ரத்து செய்யப்பட்டது'); return; }
+    driveFallback('Drive folder-ஐ திறக்க முடியவில்லை');
+    return;
+  }
+  if (!dir) { driveFallback('Drive folder தேர்ந்தெடுக்கப்படவில்லை'); return; }
+  try {
+    const name = `SK_FINANCE_Backup_${localDateStr()}.json`;
+    await driveWrite(dir, name, new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
+    driveToast(`☁️ "${dir.name}" folder-ல் ${name} சேமிக்கப்பட்டது`);
+  } catch (err) {
+    driveToast('Drive சேமிப்பு தோல்வி: ' + ((err && err.message) || err), 8000);
+  }
+}
+
+async function driveChangeFolder() {
+  if (!driveSupported()) {
+    driveToast('இந்த browser-ல் folder தேர்வு வசதி இல்லை. Chrome அல்லது Edge-ல் திறக்கவும்.', 8000);
+    return;
+  }
+  try {
+    const dir = await drivePickFolder(true);
+    if (dir) driveToast(`📁 இனி backup "${dir.name}" folder-க்குச் சேமிக்கப்படும்`);
+  } catch (err) {
+    if (err && err.name !== 'AbortError') driveToast('Folder தேர்வு தோல்வி: ' + ((err && err.message) || err), 8000);
+  }
+}
+
+async function driveExportDocs() {
+  if (!driveSupported()) {
+    driveToast('Documents-ஐ folder-க்கு ஏற்ற Chrome அல்லது Edge தேவை. Backup கோப்பில் photos ஏற்கனவே உள்ளன.', 9000);
+    return;
+  }
+  let root = null;
+  try {
+    root = await drivePickFolder(false);
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    driveToast('Drive folder-ஐ திறக்க முடியவில்லை', 7000);
+    return;
+  }
+  if (!root) return;
+  try {
+    const data = fy();
+    const fyLabel = driveSafeName(String(db.currentFY).replace(/^FY\s*/i, ''), 'FY');
+    const outDir = await root.getDirectoryHandle(`Customer Documents ${fyLabel}`, { create: true });
+    let photos = 0;
+    let signed = 0;
+    const rows = [['Name', 'Phone', 'Address', 'Loan Type', 'Principal', 'Rate %', 'Tenure', 'Date', 'Documents on file', 'Photo file', 'Signed agreement file']];
+
+    for (const m of data.members || []) {
+      let photoName = '';
+      let signedName = '';
+      if (m.photo) {
+        photoName = driveSafeName(m.name, 'customer') + ' - photo.jpg';
+        await driveWrite(outDir, photoName, driveDataUrlToBlob(m.photo));
+        photos++;
+      }
+      if (m.signedFile && m.signedFile.dataUrl) {
+        signedName = driveSafeName(m.name, 'customer') + ' - ' + driveSafeName(m.signedFile.name, 'agreement');
+        await driveWrite(outDir, signedName, driveDataUrlToBlob(m.signedFile.dataUrl));
+        signed++;
+      }
+      rows.push([m.name, m.phone, m.address, m.loanKind, m.principal, m.rate, m.tenure, m.date, m.docs, photoName, signedName]);
+    }
+
+    const csv = rows.map(row => row.map(cell => '"' + String(cell == null ? '' : cell).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    await driveWrite(outDir, 'customers.csv', '\ufeff' + csv);
+
+    const partners = data.partners || [];
+    if (partners.length) {
+      const pDir = await outDir.getDirectoryHandle('Partners', { create: true });
+      const pRows = [['Name', 'Phone', 'Address', 'Deposit', 'Rate %', 'Date', 'Photo file']];
+      for (const p of partners) {
+        let photoName = '';
+        if (p.photo) {
+          photoName = driveSafeName(p.name, 'partner') + ' - photo.jpg';
+          await driveWrite(pDir, photoName, driveDataUrlToBlob(p.photo));
+          photos++;
+        }
+        pRows.push([p.name, p.phone, p.address, p.deposit, p.rate, p.date, photoName]);
+      }
+      const pCsv = pRows.map(row => row.map(cell => '"' + String(cell == null ? '' : cell).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+      await driveWrite(pDir, 'partners.csv', '\ufeff' + pCsv);
+    }
+
+    driveToast(`📤 "${outDir.name}" folder-ல் ${photos} photo, ${signed} ஒப்பந்தம், customers.csv சேமிக்கப்பட்டது`, 8000);
+  } catch (err) {
+    driveToast('Documents சேமிப்பு தோல்வி: ' + ((err && err.message) || err), 8000);
+  }
 }
 
 function exportExcel() {
