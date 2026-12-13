@@ -1072,6 +1072,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
       <div>
         <h2 style="margin:0;color:#0f172a;font-size:20px;">நிதி நிலை & பணப்புழக்க சுருக்கம் (<span id="dashFyLabel"></span>)</h2>
+        <div id="todayLine" style="margin-top:5px;font-size:13px;font-weight:700;color:#1e3a8a;"></div>
         <small style="color:#64748b;font-weight:500;">கீழே உள்ள எந்தவொரு அட்டையையும் அல்லது "+ சேர்" பொத்தானையும் தொட்டால் நேரடியாக உள்ளே சென்று பதிவு செய்யலாம்.</small>
       </div>
       <div class="dash-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1594,6 +1595,18 @@ function fy() {
 function fmt(n) {
   return '₹' + Number(n || 0).toLocaleString('en-IN');
 }
+
+/* ==================== TODAY DATE & DAY (Tamil) ==================== */
+const TA_WEEKDAYS = ['ஞாயிறு', 'திங்கள்', 'செவ்வாய்', 'புதன்', 'வியாழன்', 'வெள்ளி', 'சனி'];
+const TA_MONTHS = ['ஜனவரி', 'பிப்ரவரி', 'மார்ச்', 'ஏப்ரல்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆகஸ்ட்', 'செப்டம்பர்', 'அக்டோபர்', 'நவம்பர்', 'டிசம்பர்'];
+
+function renderToday() {
+  const el = document.getElementById('todayLine');
+  if (!el) return;
+  const d = new Date();
+  el.textContent = `📅 இன்று: ${TA_WEEKDAYS[d.getDay()]}, ${d.getDate()} ${TA_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+setInterval(renderToday, 60000);
 
 function calcMemberStats(m) {
   const recs = fy().receipts.filter(r => r.memberId === m.id);
@@ -2742,6 +2755,7 @@ function renderAll() {
   renderBanksAndPartners();
   renderLedger();
   renderReminders();
+  renderToday();
   prepareMobileTables();
 }
 
