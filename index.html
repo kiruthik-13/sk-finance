@@ -3317,6 +3317,25 @@ function googleNativeConnect() {
   });
 }
 
+/* At app start the Windows app can hand back its saved token without opening
+   the browser. No token means "not connected yet" - never prompt here. */
+function googleNativeSilent() {
+  if (!driveNative()) return Promise.resolve(false);
+  return driveNativeRequest('drive:token-silent').then(text => {
+    const parts = String(text).split('|');
+    const token = parts[0] || '';
+    const expiry = Number(parts[1] || 0);
+    if (!token) return false;
+    googleToken = token;
+    googleTokenExpiry = expiry > Date.now() ? expiry : Date.now() + 3300000;
+    try {
+      sessionStorage.setItem(GOOGLE_TOKEN_KEY, googleToken);
+      sessionStorage.setItem(GOOGLE_TOKEN_EXP, String(googleTokenExpiry));
+    } catch { }
+    return true;
+  }).catch(() => false);
+}
+
 function googleTokenValid() {
   if (googleToken && Date.now() < googleTokenExpiry) return true;
   try {
@@ -4087,7 +4106,10 @@ setTimeout(hideSplash, 4000);
 /* If a Google token is already available for this session, sync the customer
    documents in the background so photos/agreements reach Drive automatically. */
 if (driveNative()) {
-  setTimeout(() => { if (googleTokenValid()) runGoogleDocSync(); }, 4000);
+  setTimeout(async () => {
+    const ok = googleTokenValid() || (await googleNativeSilent());
+    if (ok) runGoogleDocSync();
+  }, 4000);
 } else if (/^https?:$/.test(location.protocol)) {
   setTimeout(() => { if (navigator.onLine) googleLoadScript(); }, 3000);
   setTimeout(() => { if (googleTokenValid()) runGoogleDocSync(); }, 5000);
