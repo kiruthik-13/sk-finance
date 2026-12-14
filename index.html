@@ -3004,15 +3004,28 @@ function applyMobileTables() {
 
 renderAll();
 
+let splashTimer = null;
+let lastHiddenAt = 0;
+
+function showAppSplash() {
+  const splash = document.getElementById('appSplash');
+  if (!splash) return;
+  splash.classList.remove('hide');
+  clearTimeout(splashTimer);
+  splashTimer = setTimeout(hideAppSplash, 1200);
+}
+
 function hideAppSplash() {
   const splash = document.getElementById('appSplash');
   if (!splash || splash.classList.contains('hide')) return;
   splash.classList.add('hide');
-  setTimeout(() => { if (splash && splash.parentNode) splash.parentNode.removeChild(splash); }, 500);
 }
 
-window.addEventListener('load', () => {
-  setTimeout(hideAppSplash, 1200);
+window.addEventListener('load', showAppSplash);
+window.addEventListener('pageshow', (event) => { if (event.persisted) showAppSplash(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) lastHiddenAt = Date.now();
+  else if (lastHiddenAt && Date.now() - lastHiddenAt > 1500) showAppSplash();
 });
 setTimeout(hideAppSplash, 3500);
 </script>
