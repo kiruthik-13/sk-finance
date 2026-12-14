@@ -35,6 +35,38 @@
     perspective: 1400px;
   }
 
+  /* ==================== APP OPEN LOADING ANIMATION ==================== */
+  .app-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 35%, #1a2f5c 0%, #0a1428 45%, #050b18 100%);
+    transition: opacity .45s ease, visibility .45s ease;
+  }
+  .app-splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  .app-splash-inner { text-align: center; padding: 24px; color: #fff; }
+  .splash-crest {
+    width: 88px; height: 88px; margin: 0 auto 16px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #fde047 0%, #f59e0b 55%, #b45309 100%);
+    color: #0a1428; font-weight: 900; font-size: 34px;
+    display: flex; align-items: center; justify-content: center;
+    border: 3px solid #fef9c3;
+    box-shadow: 0 8px 0 #78350f, 0 18px 34px rgba(0,0,0,.45), 0 0 0 10px rgba(245,158,11,.12);
+    animation: splashPulse 1.4s ease-in-out infinite;
+  }
+  .splash-title { font-size: clamp(22px, 5vw, 34px); font-weight: 900; letter-spacing: 1px; margin: 0; background: linear-gradient(180deg,#fff 15%,#fde68a 95%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .splash-sub { margin-top: 6px; font-size: 13px; font-weight: 800; letter-spacing: 3px; color: #fbbf24; }
+  .splash-loc { margin-top: 4px; font-size: 12px; font-weight: 700; color: #cbd5e1; }
+  .splash-bar { width: min(280px, 72vw); height: 8px; margin: 22px auto 0; background: rgba(255,255,255,.14); border-radius: 999px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,.35); }
+  .splash-bar span { display:block; width: 45%; height: 100%; border-radius: 999px; background: linear-gradient(90deg,#f59e0b,#fde68a,#f59e0b); animation: splashLoad 1.1s ease-in-out infinite; }
+  .splash-note { margin-top: 12px; font-size: 12px; color: #94a3b8; font-weight: 700; }
+  @keyframes splashPulse { 0%,100% { transform: perspective(600px) rotateY(-10deg) rotateX(5deg) scale(1); } 50% { transform: perspective(600px) rotateY(10deg) rotateX(-4deg) scale(1.04) translateY(-4px); } }
+  @keyframes splashLoad { 0% { transform: translateX(-120%); } 100% { transform: translateX(260%); } }
+
   /* ==================== 3D KEYFRAME ANIMATIONS ==================== */
   @keyframes crestFloat3D {
     0%, 100% { transform: perspective(600px) rotateY(-12deg) rotateX(6deg) translateY(0px); }
@@ -886,6 +918,18 @@
 </style>
 </head>
 <body>
+
+<!-- APP OPEN LOADING ANIMATION -->
+<div id="appSplash" class="app-splash" aria-label="Loading">
+  <div class="app-splash-inner">
+    <div class="splash-crest">SK</div>
+    <h1 class="splash-title">எஸ் கே பைனான்ஸ் லிமிடெட்</h1>
+    <div class="splash-sub">SK FINANCE LIMITED</div>
+    <div class="splash-loc">நாமக்கல்</div>
+    <div class="splash-bar"><span></span></div>
+    <div class="splash-note">Loading...</div>
+  </div>
+</div>
 
 <!-- MINIMALIST TOP HEADER: ONLY CLEAR SAMPLE + FY + SK FINANCE LIMITED NAMAKKAL + AUTO-SAVE + BACKUP + RESTORE -->
 <div class="sticky-shell">
@@ -3022,9 +3066,23 @@ function applyMobileTables() {
 }
 
 renderAll();
+
+function hideAppSplash() {
+  const splash = document.getElementById('appSplash');
+  if (!splash || splash.classList.contains('hide')) return;
+  splash.classList.add('hide');
+  setTimeout(() => { if (splash && splash.parentNode) splash.parentNode.removeChild(splash); }, 500);
+}
+
+window.addEventListener('load', () => {
+  setTimeout(hideAppSplash, 1200);
+});
+setTimeout(hideAppSplash, 3500);
 </script>
 </body>
 </html>
+
+
 
 
 
