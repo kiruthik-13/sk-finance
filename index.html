@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ta">
 <head>
 <meta charset="UTF-8" />
@@ -802,14 +802,78 @@
     .modal-box { box-shadow: none; border: none; max-height: none; padding: 0; }
   }
 
+  /* ==================== MOBILE VIEW (ADDED) ==================== */
+  html { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+  body { overflow-x: hidden; min-height: 100svh; min-height: 100dvh; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  img, svg { max-width: 100%; height: auto; }
+  input, select, textarea, button { max-width: 100%; font-size: 16px; }
+  .sticky-shell { top: 0; padding-top: env(safe-area-inset-top, 0px); }
+  .btn-3d, .quick-chip, .mode-pill, .dock-tabs button { min-height: 44px; touch-action: manipulation; }
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  th, td { white-space: nowrap; }
+  .bs-row, .bs-subrow, .bs-total { gap: 10px; }
+
   @media (max-width: 860px) {
-    header {
-      grid-template-columns: 1fr;
-      text-align: center;
-    }
-    .header-left, .header-right {
-      justify-content: center;
-    }
+    header { grid-template-columns: 1fr; text-align: center; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px; gap: 8px; }
+    .header-left, .header-right { justify-content: center; width: 100%; }
+    .header-left { order: 2; }
+    .header-center { order: 1; }
+    .header-right { order: 3; }
+    .brand-titles h1 { font-size: clamp(17px, 4.8vw, 21px); white-space: normal; }
+    .workspace-dock { padding: 10px; gap: 10px; }
+    .dock-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; padding-bottom: 4px; }
+    .dock-tabs button { flex: 0 0 auto; }
+    .dock-tools { width: 100%; justify-content: stretch; }
+    .dock-tools .btn-3d { flex: 1 1 120px; justify-content: center; }
+  }
+
+  @media (max-width: 700px) {
+    main { padding: 0 10px calc(56px + env(safe-area-inset-bottom, 0px)); margin: 12px auto; }
+    .card-3d { padding: 14px; border-radius: 16px; }
+    .kpi-grid { grid-template-columns: 1fr; gap: 12px; }
+    .kpi-3d:hover { transform: none; }
+    .two-col, .bs-grid, .graph-stage-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .btn-3d { width: 100%; justify-content: center; }
+    .mode-pills { flex-direction: column; }
+    .mode-pill { width: 100%; text-align: left; }
+    .iso-bars-wrap { height: 190px; padding: 18px 6px 8px; gap: 6px; }
+    .iso-bar-col { min-width: 56px; }
+    .pillar-3d { width: 34px; }
+    .iso-bar-lbl { font-size: 10.5px; line-height: 1.25; }
+    .iso-bar-val { font-size: 10px; white-space: normal; line-height: 1.2; }
+    .a4-sheet { padding: 14px; }
+    #emiSearch, #intSearch, #ledFilterCat { max-width: 100% !important; width: 100% !important; }
+  }
+
+  @media (max-width: 420px) {
+    .sk-3d-crest { width: 42px; height: 42px; font-size: 17px; }
+    .brand-titles .sub-en { font-size: 10px; letter-spacing: 1.4px; }
+    .brand-titles .addr-tag { font-size: 11px; }
+    .kpi-val { font-size: 22px; }
+    .bs-row, .bs-subrow, .bs-total { flex-direction: column; align-items: flex-start; }
+    .iso-bars-wrap { height: 165px; }
+    .iso-bar-lbl span { display: none; }
+  }
+
+  @media (hover: none) {
+    .kpi-3d:hover, .exp-3d-tile:hover, .card-3d:hover { transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+
+  @media (max-width: 700px) {
+    .table-wrap table, .table-wrap thead, .table-wrap tbody, .table-wrap th, .table-wrap td, .table-wrap tr { display: block; width: 100%; }
+    .table-wrap thead { display: none; }
+    .table-wrap { border: none; box-shadow: none; overflow: visible; }
+    .table-wrap tr { background: #fff; border: 1px solid #dbe3ee; border-radius: 14px; box-shadow: 0 4px 10px rgba(15,23,42,0.05); margin-bottom: 12px; padding: 6px 10px; }
+    .table-wrap td { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 8px 2px; border-bottom: 1px dashed #e2e8f0; white-space: normal; text-align: right; }
+    .table-wrap td:last-child { border-bottom: none; }
+    .table-wrap td::before { content: attr(data-label); font-weight: 800; color: #334155; text-align: left; flex: 0 0 42%; }
+    .table-wrap td:only-child { display: block; text-align: left; }
+    .table-wrap td:only-child::before { display: none; }
   }
 </style>
 </head>
@@ -2891,9 +2955,27 @@ function renderAll() {
   renderBanksAndPartners();
   renderLedger();
   renderReminders();
+  applyMobileTables();
+}
+
+function applyMobileTables() {
+  document.querySelectorAll('table').forEach(table => {
+    const heads = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.replace(/\s+/g, ' ').trim());
+    table.querySelectorAll('tbody tr').forEach(tr => {
+      const cells = Array.from(tr.children).filter(td => td.tagName === 'TD');
+      if (cells.length <= 1) return;
+      cells.forEach((td, i) => {
+        if (!td.getAttribute('data-label')) td.setAttribute('data-label', heads[i] || heads[heads.length - 1] || 'Info');
+      });
+    });
+  });
 }
 
 renderAll();
 </script>
 </body>
 </html>
+
+
+
+
