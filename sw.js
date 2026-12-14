@@ -1,4 +1,4 @@
-﻿const CACHE = 'sk-finance-v15';
+﻿const CACHE = 'sk-finance-v16';
 const ASSETS = ['./index.html', './manifest.json', './logo.png'];
 
 self.addEventListener('install', event => {
@@ -33,4 +33,5 @@ self.addEventListener('fetch', event => {
       )
   );
 });
+
 
