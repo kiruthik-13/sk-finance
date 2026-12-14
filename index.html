@@ -892,10 +892,11 @@
   <header>
     <div class="header-left">
       <button id="clearSampleBtn" class="btn-3d btn-rose" onclick="handleClearSample()">🗑️ Clear Sample</button>
-      <div class="fy-pill">
+      <div class="fy-pill" style="position:relative;">
         <span style="font-size:11px;color:#fde68a;font-weight:800;">FY:</span>
         <select id="fySelect" onchange="switchFY(this.value)"></select>
-        <button class="btn-3d btn-gold" style="padding:6px 10px;min-height:34px;box-shadow:none;" onclick="rolloverFY()" title="Add Financial Year">+ Year</button>
+        <input id="fyYearPicker" type="month" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;" onchange="createFYFromPicker(this.value)" />
+        <button class="btn-3d btn-gold" style="padding:6px 10px;min-height:34px;box-shadow:none;" onclick="openFYPicker()" title="Add Financial Year">+ Year</button>
       </div>
       <span id="saveStatus" style="font-size:11.5px;color:#a7f3d0;font-weight:800;">● Auto-Saved</span>
     </div>
@@ -1715,6 +1716,33 @@ function switchFY(k) {
   saveDB();
 }
 
+function fyNameFromDate(value) {
+  const d = value ? new Date(value + '-01T00:00:00') : new Date();
+  if (isNaN(d.getTime())) return '';
+  const year = d.getFullYear();
+  const month = d.getMonth() + 1;
+  const start = month >= 4 ? year : year - 1;
+  return 'FY ' + start + '-' + String(start + 1).slice(-2);
+}
+
+function openFYPicker() {
+  const picker = document.getElementById('fyYearPicker');
+  if (!picker) return rolloverFY();
+  const base = (db.currentFY || '').match(/(\d{4})/);
+  const y = base ? Number(base[1]) : new Date().getFullYear();
+  picker.value = y + '-04';
+  if (typeof picker.showPicker === 'function') {
+    try { picker.showPicker(); return; } catch (e) {}
+  }
+  picker.click();
+}
+
+function createFYFromPicker(value) {
+  const next = fyNameFromDate(value);
+  if (!next) return;
+  createFY(next);
+}
+
 function rolloverFY() {
   const fyKeys = Object.keys(db.fys || {});
   const last = (fyKeys[fyKeys.length - 1] || db.currentFY || 'FY 2026-27').match(/(\d{4})/);
@@ -1722,7 +1750,17 @@ function rolloverFY() {
   const suggested = 'FY ' + start + '-' + String(start + 1).slice(-2);
   const next = (prompt('புதிய நிதியாண்டு பெயரை உள்ளிடவும் (எ.கா. FY 2027-28):', suggested) || '').trim();
   if (!next) return;
-  if (db.fys[next]) return alert('இந்த நிதியாண்டு ஏற்கனவே உள்ளது!');
+  createFY(next);
+}
+
+function createFY(next) {
+  next = String(next || '').trim();
+  if (!next) return;
+  if (db.fys[next]) {
+    db.currentFY = next;
+    saveDB();
+    return;
+  }
   const prev = fy();
   const activeMembers = prev.members.filter(m => {
     const st = calcMemberStats(m);
@@ -1740,9 +1778,8 @@ function rolloverFY() {
   };
   db.currentFY = next;
   saveDB();
-  alert(`${next} வெற்றிகரமாகத் தொடங்கப்பட்டது!`);
+  alert(next + ' வெற்றிகரமாகத் தொடங்கப்பட்டது!');
 }
-
 /* ==================== 2-STEP CLEAR SAMPLE DATA (FAR LEFT) ==================== */
 function handleClearSample() {
   const btn = document.getElementById('clearSampleBtn');
@@ -2988,6 +3025,8 @@ renderAll();
 </script>
 </body>
 </html>
+
+
 
 
 
