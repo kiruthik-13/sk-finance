@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>SK Finance — Google Drive இணைப்பு</title>
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png" />
+<meta name="theme-color" content="#0f172a" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at 50% 0%, #1b2a46 0%, #0f172a 55%, #090f1c 100%);
+    color: #e8eefc;
+    font-family: "Segoe UI", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
+  }
+  .card {
+    width: 100%;
+    max-width: 440px;
+    background: rgba(23, 34, 56, 0.92);
+    border: 1px solid rgba(120, 170, 255, 0.18);
+    border-radius: 20px;
+    padding: 32px 26px 28px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(3, 8, 20, 0.65);
+  }
+  .card img { width: 76px; height: 76px; border-radius: 18px; display: block; margin: 0 auto 16px; }
+  h1 { margin: 0 0 10px; font-size: 20px; letter-spacing: 0.3px; }
+  p { margin: 0 0 20px; font-size: 14px; line-height: 1.65; color: #b7c4dc; }
+  button {
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    padding: 15px 18px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #06101f;
+    background: linear-gradient(180deg, #7fd8ff 0%, #38b6f5 100%);
+    box-shadow: 0 10px 24px rgba(56, 182, 245, 0.28);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  button:disabled { opacity: 0.55; cursor: default; }
+  .status { margin: 16px 0 0; font-size: 13px; color: #8fa3c6; min-height: 20px; }
+  .status.err { color: #ffb4a8; }
+  .status.ok { color: #7ce0b4; }
+  .note { margin-top: 18px; font-size: 12px; color: #7285a6; }
+</style>
+</head>
+<body>
+<main class="card">
+  <img src="logo.png" alt="SK Finance" width="76" height="76" />
+  <h1>Google Drive இணைப்பு</h1>
+  <p>SK Finance Windows app backup-ஐ Google Drive-ல் சேமிக்க அனுமதி தேவை.<br />கீழே உள்ள பொத்தானை அழுத்தி உங்கள் Google account-ஐ தேர்வு செய்யவும்.</p>
+  <button id="connect" type="button" disabled>Google Drive-ஐ இணைக்க</button>
+  <p id="status" class="status">தயாராகிறது…</p>
+  <p class="note">இந்தப் பக்கம் SK Finance app-லிருந்து திறக்கப்படுகிறது.</p>
+</main>
+<script id="gsi" src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+  var CLIENT_ID = '742494908589-norjfc27iitr2tgedfcprjh6nuqrkakb.apps.googleusercontent.com';
+  var SCOPE = 'https://www.googleapis.com/auth/drive';
+  var params = new URLSearchParams(location.search);
+  var port = parseInt(params.get('port') || '', 10);
+  var button = document.getElementById('connect');
+  var statusEl = document.getElementById('status');
+  var client = null;
+
+  function setStatus(text, kind) {
+    statusEl.textContent = text;
+    statusEl.className = 'status' + (kind ? ' ' + kind : '');
+  }
+
+  function fail(text) {
+    setStatus('⚠️ ' + text, 'err');
+    button.disabled = false;
+  }
+
+  function start() {
+    if (!(window.google && google.accounts && google.accounts.oauth2)) {
+      fail('Google script load ஆகவில்லை. Internet இணைப்பைச் சரிபார்க்கவும்.');
+      return;
+    }
+    if (!(port >= 1024 && port <= 65535)) {
+      fail('App-லிருந்து மீண்டும் திறக்கவும் (port தகவல் இல்லை).');
+      return;
+    }
+    client = google.accounts.oauth2.initTokenClient({
+      client_id: CLIENT_ID,
+      scope: SCOPE,
+      callback: function (resp) {
+        if (!resp || !resp.access_token) {
+          fail('Google அனுமதி கிடைக்கவில்லை.');
+          return;
+        }
+        setStatus('✅ இணைக்கப்பட்டது — app-க்குத் திரும்புகிறது…', 'ok');
+        var url = 'http://127.0.0.1:' + port + '/token'
+          + '?access_token=' + encodeURIComponent(resp.access_token)
+          + '&expires_in=' + encodeURIComponent(resp.expires_in || 3600);
+        location.replace(url);
+      },
+      error_callback: function (err) {
+        var type = (err && err.type) || 'error';
+        fail('Google login தோல்வி (' + type + '). இந்தப் பக்கம் OAuth client-ல் Authorized origin-ஆக சேர்க்கப்பட்டதா பார்க்கவும்.');
+      }
+    });
+    button.disabled = false;
+    setStatus('தயார் — பொத்தானை அழுத்தவும்.');
+  }
+
+  button.addEventListener('click', function () {
+    if (!client) { fail('Google தயாராகவில்லை — பக்கத்தை refresh செய்யவும்.'); return; }
+    button.disabled = true;
+    setStatus('Google window திறக்கிறது…');
+    try {
+      client.requestAccessToken({ prompt: '' });
+    } catch (err) {
+      fail('Google login தொடங்கவில்லை: ' + ((err && err.message) || err));
+    }
+  });
+
+  document.getElementById('gsi').addEventListener('load', start);
+  if (window.google && google.accounts && google.accounts.oauth2) start();
+</script>
+</body>
+</html>
